@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 460">
+<defs>
+ <linearGradient id="g" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#3a2033"/><stop offset="1" stop-color="#5c3450"/></linearGradient>
+ <linearGradient id="a" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#ffb3c8"/><stop offset="1" stop-color="#ff8fa8"/></linearGradient>
+</defs>
+<rect width="800" height="460" fill="url(#g)"/>
+<g opacity=".9">
+<rect x="90" y="170" width="620" height="120" rx="14" fill="#ffffff" opacity=".12"/>
+<rect x="110" y="190" width="60" height="80" rx="8" fill="url(#a)" opacity="0.55"/><rect x="208" y="190" width="80" height="80" rx="8" fill="url(#a)" opacity="0.65"/><rect x="306" y="190" width="100" height="80" rx="8" fill="url(#a)" opacity="0.75"/><rect x="404" y="190" width="60" height="80" rx="8" fill="url(#a)" opacity="0.8500000000000001"/><rect x="502" y="190" width="80" height="80" rx="8" fill="url(#a)" opacity="0.9500000000000001"/><rect x="600" y="190" width="100" height="80" rx="8" fill="url(#a)" opacity="1.05"/>
+<path d="M400 150 L400 310" stroke="#fff" stroke-width="3" opacity=".8"/>
+<circle cx="400" cy="150" r="9" fill="#fff" opacity=".9"/>
+</g>
+<text x="44" y="418" font-family="STKaiti,KaiTi,serif" font-size="26" fill="#ffffff" opacity=".92">宿舍短片 · 剪辑与调色</text>
+</svg>

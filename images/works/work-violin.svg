@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 460">
+<defs>
+ <linearGradient id="g" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#1b2340"/><stop offset="1" stop-color="#2e3f66"/></linearGradient>
+ <linearGradient id="a" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#ffd9a0"/><stop offset="1" stop-color="#e8a45c"/></linearGradient>
+</defs>
+<rect width="800" height="460" fill="url(#g)"/>
+<g fill="none" stroke="url(#a)" stroke-width="6" opacity=".9">
+<path d="M400 90 C350 90 330 130 350 170 C315 190 315 250 350 275 C330 315 350 360 400 360 C450 360 470 315 450 275 C485 250 485 190 450 170 C470 130 450 90 400 90 Z"/>
+<path d="M400 60 L400 400" stroke-width="4"/>
+<path d="M360 120 L440 120 M350 300 L450 300" stroke-width="3"/>
+</g><g stroke="#fff" stroke-width="2" opacity=".7"><path d="M388 90 L388 360 M396 90 L396 360 M404 90 L404 360 M412 90 L412 360"/></g>
+<text x="44" y="418" font-family="STKaiti,KaiTi,serif" font-size="26" fill="#ffffff" opacity=".92">3ds Max · 小提琴建模</text>
+</svg>

@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 460">
+<defs>
+ <linearGradient id="g" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#1b2440"/><stop offset="1" stop-color="#2b3a5e"/></linearGradient>
+ <linearGradient id="a" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#b9c8ff"/><stop offset="1" stop-color="#7f9cff"/></linearGradient>
+</defs>
+<rect width="800" height="460" fill="url(#g)"/>
+<g fill="none" stroke="url(#a)" stroke-width="6" opacity=".92" stroke-linecap="round">
+<path d="M150 250 L650 250"/><path d="M230 190 L570 190 M230 310 L570 310"/>
+<path d="M300 190 L300 250 M500 190 L500 250 M300 250 L300 310 M500 250 L500 310"/>
+<circle cx="150" cy="250" r="26"/><path d="M640 250 L680 230 M640 250 L680 270"/>
+</g>
+<text x="44" y="418" font-family="STKaiti,KaiTi,serif" font-size="26" fill="#ffffff" opacity=".92">双翼飞机 · 低面数建模</text>
+</svg>

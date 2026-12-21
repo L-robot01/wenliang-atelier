@@ -1,0 +1,242 @@
+/* 首屏遮罩：CSS 直接渲染防止主界面闪现；6s 后自动淡出兜底（JS 失败也不黑屏） */
+#suBoot {
+  position: fixed; inset: 0; z-index: 100000; background: #05060a; pointer-events: none;
+  animation: suBootFailsafe 6s ease forwards;
+}
+@keyframes suBootFailsafe { 0%,92% { opacity: 1; } 100% { opacity: 0; visibility: hidden; } }
+
+/* =========================================================
+   入场动画 · 参考 codex-startup-animation-windows
+   暗场 / 粉紫雷达 / 线稿汇聚 / HUD / 合拢
+   ========================================================= */
+.su {
+  position: fixed; inset: 0; z-index: 9999;
+  display: grid; place-items: center;
+  background: radial-gradient(ellipse at 48% 42%, #2a2029 0%, #151318 48%, #0e0d11 85%);
+  color: #f7eef2;
+  font-family: "SFMono-Regular", Menlo, Consolas, monospace;
+  transition: opacity .5s ease;
+}
+.su.done { opacity: 0; pointer-events: none; }
+body.startup-on { overflow: hidden; }
+
+.su-window {
+  position: relative; width: min(1180px, 94vw); aspect-ratio: 1.62;
+  isolation: isolate; overflow: hidden;
+  border: 1px solid rgba(255,255,255,.14); border-radius: 14px;
+  background: #17171b;
+  box-shadow: 0 40px 100px rgba(0,0,0,.75), 0 0 0 1px rgba(0,0,0,.5);
+}
+.su-scene {
+  position: absolute; inset: 0; z-index: 2; overflow: hidden;
+  background: #0b0910; transform-origin: 50% 50%; will-change: opacity, transform;
+}
+.su-art {
+  position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover;
+  object-position: 50% 46%; opacity: 0; transform-origin: 50% 50%;
+  will-change: opacity, transform;
+}
+.su-line-static, .su-line {
+  position: absolute; inset: 0; width: 100%; height: 100%;
+  pointer-events: none; object-fit: cover;
+}
+.su-shade {
+  position: absolute; inset: 0; pointer-events: none; opacity: 0;
+  background: linear-gradient(180deg, rgba(16,18,29,.66) 0%, rgba(23,20,35,.1) 24%, transparent 46%, rgba(25,20,36,.1) 68%, rgba(22,19,31,.7) 100%);
+}
+.su-scan {
+  position: absolute; inset: 0; pointer-events: none; opacity: 0;
+  background: repeating-linear-gradient(transparent 0 3px, rgba(32,23,37,.6) 3px 4px);
+}
+.su-sweep {
+  position: absolute; inset: -50%; pointer-events: none; opacity: 0;
+  background: linear-gradient(110deg, transparent 43%, rgba(255,255,255,.14) 50%, transparent 57%);
+  will-change: transform, opacity;
+}
+.su-particles { position: absolute; inset: 0; pointer-events: none; }
+.su-particles i {
+  position: absolute; border-radius: 50%; background: #ffecf4;
+  box-shadow: 0 0 10px rgba(255,247,247,.5);
+  animation: suFloat 3.4s ease-in-out infinite alternate;
+}
+@keyframes suFloat { to { transform: translateY(-14px); opacity: .3; } }
+.su-grid {
+  position: absolute; inset: 20% 23% 18%; pointer-events: none;
+  background-image: linear-gradient(rgba(117,96,128,.05) 1px, transparent 1px),
+                    linear-gradient(90deg, rgba(117,96,128,.05) 1px, transparent 1px);
+  background-size: 34px 34px;
+  -webkit-mask-image: radial-gradient(ellipse, #000, transparent 72%);
+  mask-image: radial-gradient(ellipse, #000, transparent 72%);
+}
+.su-corners { position: absolute; inset: 0; pointer-events: none; }
+.su-corners i {
+  position: absolute; width: 32px; height: 32px; opacity: .75;
+  border: 0 solid #fce9f0;
+}
+.su-corners .tl { top: 19px; left: 19px; border-top-width: 1.5px; border-left-width: 1.5px; }
+.su-corners .tr { top: 19px; right: 19px; border-top-width: 1.5px; border-right-width: 1.5px; }
+.su-corners .bl { bottom: 19px; left: 19px; border-bottom-width: 1.5px; border-left-width: 1.5px; }
+.su-corners .br { bottom: 19px; right: 19px; border-bottom-width: 1.5px; border-right-width: 1.5px; }
+
+/* HUD */
+.su-hud { position: absolute; inset: 0; pointer-events: none; opacity: 0; color: #fff3f6; text-shadow: 0 1px 7px rgba(50,32,48,.4); }
+.su-sync { position: absolute; top: 8.5%; left: 4%; width: 23%; font-size: clamp(7px, .85vw, 10px); letter-spacing: 1.25px; }
+.su-sync-label { display: flex; justify-content: space-between; margin-bottom: 7px; }
+.su-sync-track { height: 4px; border: 1px solid rgba(255,237,242,.52); background: rgba(41,29,48,.25); }
+.su-sync-track i { display: block; height: 100%; background: #fff0f6; transform: scaleX(0); transform-origin: left center; box-shadow: 0 0 9px rgba(255,214,232,.6); }
+.su-phase { display: block; margin-top: 8px; font-size: 7px; letter-spacing: 1.6px; opacity: .57; }
+.su-coord { display: flex; justify-content: space-between; position: absolute; bottom: 3.6%; left: 6%; right: 6%; font-size: 7px; letter-spacing: 1.7px; opacity: .48; }
+
+/* 前半段：雷达身份 */
+.su-intro { position: absolute; inset: 0; display: flex; align-items: center; justify-content: center; pointer-events: none; }
+.su-pulse { position: absolute; left: 50%; top: 50%; width: 110px; height: 110px; transform: translate(-50%,-50%); }
+.su-pulse i { position: absolute; inset: 0; border: 2px solid rgba(189,93,137,.5); border-radius: 50%; box-shadow: 0 0 6px rgba(184,96,137,.12); }
+.su-pulse b { position: absolute; left: 50%; top: 50%; width: 8px; height: 8px; transform: translate(-50%,-50%); border-radius: 50%; background: #ee96bc; box-shadow: 0 0 12px rgba(238,121,184,.5); }
+.su-identity { position: absolute; left: 50%; top: 50%; width: 44%; transform: translate(-50%,-43%); text-align: center; opacity: 0; }
+.su-radar { position: relative; width: 82%; aspect-ratio: 1; margin: auto; }
+.su-dial { position: absolute; inset: 0; width: 100%; height: 100%; fill: none; stroke: #c27697; stroke-width: 1; overflow: visible; }
+.su-dial .dash { stroke-dasharray: 9 12; stroke: #8f819e; opacity: .4; }
+.su-dial .cross { stroke: #c5b2c4; opacity: .65; }
+.su-avatar-frame {
+  position: absolute; inset: 21%; padding: 8px; border: 1px solid #cb7b9f;
+  box-shadow: 0 0 18px rgba(241,138,181,.08);
+  will-change: transform;
+}
+.su-avatar-frame::before, .su-avatar-frame::after {
+  content: ""; position: absolute; inset: -5px; border: 2px solid #d593b7;
+  clip-path: polygon(0 0,14% 0,14% 1%,1% 1%,1% 14%,0 14%,0 0,100% 0,100% 14%,99% 14%,99% 1%,86% 1%,86% 0,100% 0,100% 100%,86% 100%,86% 99%,99% 99%,99% 86%,100% 86%,100% 100%,0 100%,0 86%,1% 86%,1% 99%,14% 99%,14% 100%,0 100%);
+}
+.su-avatar { display: block; width: 100%; height: 100%; object-fit: cover; filter: saturate(.9); }
+.su-ret { position: absolute; width: 14%; height: 6%; border: 0 solid #817581; opacity: .7; }
+.su-ret.tl { left: -16%; top: 17%; border-top-width: 1px; border-left-width: 1px; }
+.su-ret.tr { right: -16%; top: 17%; border-top-width: 1px; border-right-width: 1px; }
+.su-ret.bl { left: -16%; bottom: 3%; border-bottom-width: 1px; border-left-width: 1px; }
+.su-ret.br { right: -16%; bottom: 3%; border-bottom-width: 1px; border-right-width: 1px; }
+.su-wave { display: block; width: 95%; height: 22px; margin: 12px auto -4px; fill: none; stroke: #d087a6; stroke-width: 1.4; opacity: .7; }
+.su-title {
+  font-family: "STXingkai", "华文行楷", "STKaiti", "Songti SC", serif;
+  font-size: clamp(25px, 4.9vw, 52px); font-weight: 700; letter-spacing: .32em;
+  padding-left: .32em; line-height: 1.25; color: #d9d8e2;
+  text-shadow: 2px 0 #853d62, -2px 0 #8cc3cd;
+}
+.su-caption { font-size: 7px; letter-spacing: 6px; color: #74617b; opacity: .5; margin-top: 12px; white-space: nowrap; }
+
+/* 启动日志 */
+.su-logs { position: absolute; left: 4%; bottom: 6%; font-size: clamp(5px, .75vw, 9px)/1.9 Menlo, monospace; letter-spacing: .45px; color: #968391; opacity: .7; }
+.su-logs div { opacity: 0; }
+
+/* 结尾合拢 */
+.su-flash { position: absolute; inset: 0; background: #fff8fc; opacity: 0; pointer-events: none; }
+.su-shutter {
+  position: absolute; z-index: 4; top: 50%; left: 0; right: 0; height: 2px;
+  background: #fff9fd; box-shadow: 0 0 6px #fff, 0 0 18px #f5cee8;
+  opacity: 0; transform-origin: center; pointer-events: none;
+}
+.su-skip {
+  position: absolute; z-index: 5; right: 4%; bottom: 5%;
+  background: transparent; border: 0; color: #968391;
+  font-size: 8px; letter-spacing: 1.5px; opacity: .5; cursor: pointer;
+  transition: opacity .2s;
+}
+.su:hover .su-skip { opacity: .85; }
+
+@media (max-width: 700px) {
+  .su-window { width: 96vw; aspect-ratio: 1.35; }
+  .su-identity { width: 53%; }
+  .su-title { font-size: 27px; }
+  .su-caption { font-size: 5px; letter-spacing: 3px; }
+  .su-wave { margin-top: 5px; height: 12px; }
+  .su-avatar-frame { padding: 4px; }
+  .su-logs { font-size: 5px; }
+  .su-pulse { width: 70px; height: 70px; }
+  .su-corners i { width: 21px; height: 21px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .su-particles i { animation: none; }
+}
+
+/* =========================================================
+   su3 · Three.js 粒子汇聚（全屏 · 冷青白 · Bloom）
+   覆盖上面的旧粉紫雷达样式
+   ========================================================= */
+.su3 {
+  background: #010206;
+}
+.su3 .su-window {
+  width: 100vw; height: 100vh; aspect-ratio: auto;
+  border: 0; border-radius: 0; background: #010206;
+  box-shadow: none;
+}
+.su3-scene {
+  background:
+    radial-gradient(ellipse at 50% 42%, #0a0f1d 0%, #04060d 46%, #010206 78%, #000000 100%),
+    linear-gradient(180deg, #050812 0%, #000000 100%);
+}
+.su3-gl {
+  position: absolute; inset: 0; width: 100%; height: 100%;
+  display: block; z-index: 3; pointer-events: none;
+}
+.su3-vignette {
+  position: absolute; inset: 0; z-index: 4; pointer-events: none;
+  background: radial-gradient(ellipse at 50% 48%, transparent 46%, rgba(0,0,0,.62) 100%);
+}
+.su3 .su-art {
+  z-index: 2; object-position: 50% 46%;
+  filter: contrast(1.05) saturate(.92);
+}
+.su3 .su-hud { z-index: 6; color: #cfe4f5; text-shadow: 0 1px 8px rgba(0,0,0,.6); }
+.su3 .su-sync-track { border-color: rgba(180,220,245,.5); background: rgba(20,40,60,.3); }
+.su3 .su-sync-track i { background: #dff0ff; box-shadow: 0 0 12px rgba(150,210,255,.8); }
+.su3 .su-phase { color: #9fc4dd; }
+
+/* 早期身份卡：小、居中、冷白，不与粒子抢视觉 */
+.su3-intro .su-identity {
+  width: min(320px, 62vw); top: 50%;
+  -webkit-animation: none;
+}
+.su3-intro .su-avatar-frame {
+  position: relative; inset: auto; width: 96px; height: 96px;
+  margin: 0 auto 16px; padding: 5px; border-color: rgba(190,225,245,.65);
+  box-shadow: 0 0 24px rgba(120,190,235,.2);
+}
+.su3-intro .su-avatar-frame::before, .su3-intro .su-avatar-frame::after { border-color: rgba(210,235,250,.75); }
+.su3-intro .su-title {
+  font-size: clamp(24px, 3.6vw, 42px); color: #eaf4fb;
+  text-shadow: 0 0 18px rgba(140,200,240,.35);
+}
+.su3-intro .su-caption { color: #8fb3cc; }
+
+.su3 .su-logs { color: #7d9ab0; z-index: 6; }
+.su3 .su-skip { color: #8fa9bb; z-index: 7; }
+.su3 .su-shutter { background: #dff2ff; box-shadow: 0 0 8px #bfe6ff, 0 0 26px rgba(150,210,255,.9); z-index: 8; }
+.su3 .su-flash { background: #eaf6ff; z-index: 7; }
+
+@media (max-width: 700px) {
+  .su3-intro .su-identity { width: 80vw; }
+  .su3-intro .su-avatar-frame { width: 76px; height: 76px; }
+}
+
+
+/* =========================================================
+   纯黑星空开场 · Skip 按钮（英文，暗淡不抢眼）
+   ========================================================= */
+.su3-skip {
+  position: absolute; top: 26px; right: 28px; z-index: 9;
+  padding: 6px 14px; border-radius: 99px;
+  background: rgba(255, 255, 255, .03);
+  border: 1px solid rgba(255, 255, 255, .12);
+  color: rgba(215, 225, 245, .42);
+  font: 500 12px/1 "SFMono-Regular", Menlo, Consolas, monospace;
+  letter-spacing: .16em; text-transform: uppercase;
+  cursor: pointer; opacity: .6;
+  transition: opacity .25s ease, color .25s ease, border-color .25s ease, background .25s ease;
+  -webkit-backdrop-filter: blur(8px); backdrop-filter: blur(8px);
+}
+.su3-skip:hover {
+  opacity: .9; color: rgba(230, 238, 255, .72);
+  border-color: rgba(255, 255, 255, .22);
+  background: rgba(255, 255, 255, .06);
+}
+@media (max-width: 700px) {
+  .su3-skip { top: 16px; right: 16px; font-size: 11px; padding: 5px 12px; }
+}

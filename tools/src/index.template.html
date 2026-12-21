@@ -1,0 +1,399 @@
+<!DOCTYPE html>
+<html lang="zh-CN" data-theme="light">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+<title>Wenliang's Atelier — 个人博客主页</title>
+<meta name="description" content="Wenliang's Atelier · 王文亮的个人博客主页：个人简介 / 关于我 / 作品展示 / 留言联系" />
+<meta name="theme-color" content="#f4f6ff" />
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><defs><linearGradient id='g' x1='0' y1='0' x2='1' y2='1'><stop offset='0' stop-color='%237b6cf6'/><stop offset='.5' stop-color='%23a78bfa'/><stop offset='1' stop-color='%234ec5f1'/></linearGradient></defs><rect width='100' height='100' rx='28' fill='url(%23g)'/><path d='M50 20l6.5 18.5L75 45l-18.5 6.5L50 70l-6.5-18.5L25 45l18.5-6.5z' fill='white' opacity='.92'/></svg>" />
+<!-- 全部 CSS 统一写在这个内部样式表 <style> 中 -->
+<style>
+/*__CSS__*/
+</style>
+</head>
+<body>
+<!-- Liquid Glass 折射滤镜（SVG displacementMap）：用于玻璃边缘的液态扰动 -->
+<svg class="lg-defs" width="0" height="0" aria-hidden="true" focusable="false">
+  <filter id="lgRefract" x="-25%" y="-25%" width="150%" height="150%" color-interpolation-filters="sRGB">
+    <feTurbulence type="fractalNoise" baseFrequency="0.009 0.014" numOctaves="2" seed="11" result="noise" />
+    <feGaussianBlur in="noise" stdDeviation="7" result="soft" />
+    <feDisplacementMap in="SourceGraphic" in2="soft" scale="14" xChannelSelector="R" yChannelSelector="G" />
+  </filter>
+</svg>
+
+<!-- 首屏遮罩：内联渲染，避免主界面先闪现再跳入开场动画 -->
+<div id="suBoot"></div>
+
+<!-- ============ 背景层：物语视频 + 极光 ============ -->
+<div class="bg" aria-hidden="true">
+  <video class="bg-video" id="bgVideo" autoplay muted loop playsinline preload="auto"
+         poster="./images/wuyu-poster.jpg">
+    <source src="./images/media/wuyu.webm" type="video/webm" />
+  </video>
+  <div class="bg-veil"></div>
+  <div class="orb orb-a"></div>
+  <div class="orb orb-b"></div>
+  <div class="orb orb-c"></div>
+  <div class="bg-grid"></div>
+  <div class="bg-noise"></div>
+</div>
+
+<!-- ============ 页面头部：<header> + <nav> ============ -->
+<div class="scroll-progress" id="scrollProgress"><i></i></div>
+
+<header class="nav" id="nav">
+  <a class="brand" href="#/" data-link>
+    <span class="brand-mark brand-avatar">
+      <img src="./images/avatar.png" alt="王文亮" />
+    </span>
+    <span class="brand-text">
+      <strong>Wenliang's Atelier</strong>
+      <em>文亮工坊 · 个人博客</em>
+    </span>
+  </a>
+
+  <nav class="nav-links" id="navLinks" aria-label="主导航">
+    <a href="#/" data-scroll="home" data-nav="home" class="active">首页</a>
+    <a href="#/" data-scroll="about" data-nav="about">关于我</a>
+    <a href="#/" data-scroll="works" data-nav="works">作品展示</a>
+    <a href="#/" data-scroll="contact" data-nav="contact">留言联系</a>
+    <a href="#/music" data-nav="music">背景音乐</a>
+    <a href="#/admin" data-nav="admin">后台管理</a>
+    <span class="nav-pill" id="navPill"></span>
+  </nav>
+
+  <div class="nav-actions">
+    <button class="icon-btn" id="searchBtn" title="搜索 (⌘K)" aria-label="搜索">
+      <svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="6.4"/><path d="M16 16l4.5 4.5"/></svg>
+    </button>
+    <button class="hamburger" id="hamburger" aria-label="菜单"><i></i><i></i><i></i></button>
+  </div>
+</header>
+
+<!-- ============ 主体内容：<main> 内包含 个人简介 / 关于我 / 作品展示 / 留言联系 ============ -->
+<main id="app" tabindex="-1">
+
+  <!-- 个人简介区域 -->
+  <section id="home" class="view">
+    <div class="wrap">
+      <div class="hero">
+        <div class="hero-copy">
+          <span class="eyebrow"><i class="dot"></i>Wenliang's Atelier · 像星光一样闪烁</span>
+          <h1>
+            <span class="line">你好，我是 <span class="grad-text">王文亮</span></span>
+          </h1>
+          <p class="hero-sub">喜欢写代码、做界面，把喜欢的东西一点点做到位。</p>
+          <div class="hero-cta">
+            <a class="btn btn-primary" href="#/" data-scroll="works">查看作品</a>
+            <a class="btn btn-ghost" href="#/" data-scroll="contact">给我留言</a>
+          </div>
+          <div class="hero-socials qr-socials">
+            <button class="qr-dot" type="button" data-qr="./images/qr_wechat.png" data-qrname="微信" title="微信扫码加我">
+              <img src="./images/qr_wechat.png" alt="微信二维码" /><span>微信</span>
+            </button>
+            <button class="qr-dot" type="button" data-qr="./images/qr_alipay.png" data-qrname="支付宝" title="支付宝扫码找我">
+              <img src="./images/qr_alipay.png" alt="支付宝二维码" /><span>支付宝</span>
+            </button>
+            <button class="qr-dot" type="button" data-qr="./images/qr_qq.jpg" data-qrname="QQ" title="QQ 扫码加我">
+              <img src="./images/qr_qq.jpg" alt="QQ 二维码" /><span>QQ</span>
+            </button>
+            <small>扫码找到我</small>
+          </div>
+        </div>
+        <div class="hero-card">
+          <div class="glass">
+            <div class="avatar-wrap">
+              <div class="avatar"><div class="avatar-ring"></div><img src="./images/avatar.png" alt="王文亮" /></div>
+              <div class="avatar-meta">
+                <h3>王文亮</h3>
+                <p>前端 / 全栈 · 山东临沂</p>
+                <span class="online"><i></i>正在写代码</span>
+              </div>
+            </div>
+            <div class="hero-stats">
+              <div><b>6</b><span>个作品</span></div>
+              <div><b>2026</b><span>持续更新</span></div>
+              <div><b>3</b><span>项交互</span></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 关于我 -->
+  <section id="about" class="home-block">
+    <div class="wrap">
+      <div class="sec-head">
+        <div>
+          <span class="eyebrow"><i class="dot"></i>About Me</span>
+          <h2 class="section-title">关于我</h2>
+        </div>
+      </div>
+      <div class="about-grid">
+        <div class="glass about-card">
+          <h3>山东临沂人，在把喜欢的东西一点点做到位</h3>
+          <p>2023 年进入济宁学院读专科，专升本来到了山东女子学院。喜欢写代码、做界面，也喜欢把建模、剪片这些作品一点点磨出来。</p>
+          <p><b>学习方向：</b>HTML5、CSS3、JavaScript 前端基础与响应式布局，平时也做 3ds Max 建模、视频剪辑和 Web Audio 小实验。</p>
+          <p><b>兴趣爱好：</b>做网页、建模、剪视频、听歌、摄影、慢跑。</p>
+          <div class="about-tags">
+            <span>HTML5</span><span>CSS3 / Flex</span><span>JavaScript</span><span>3ds Max</span><span>视频剪辑</span><span>Web Audio</span>
+          </div>
+        </div>
+        <div class="glass about-skills">
+          <div class="skill-row"><b><span>HTML5 / CSS3</span><span>90%</span></b><i style="width:90%"></i></div>
+          <div class="skill-row"><b><span>Flex / 响应式布局</span><span>85%</span></b><i style="width:85%"></i></div>
+          <div class="skill-row"><b><span>JavaScript 交互</span><span>80%</span></b><i style="width:80%"></i></div>
+          <div class="skill-row"><b><span>3ds Max 建模</span><span>78%</span></b><i style="width:78%"></i></div>
+          <div class="skill-row"><b><span>视频剪辑</span><span>76%</span></b><i style="width:76%"></i></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 作品展示：Flex 多行多列卡片（≥3 张），圆角 / 阴影 / transition 悬浮平滑放大 -->
+  <section id="works" class="home-block">
+    <div class="wrap">
+      <div class="sec-head">
+        <div>
+          <span class="eyebrow"><i class="dot"></i>Works</span>
+          <h2 class="section-title">作品展示</h2>
+        </div>
+        <span class="sec-sub">六个亲手做过、并且真的在跑的 HTML 小作品</span>
+      </div>
+      <div class="works-flex">
+        <article class="card work-card">
+          <div class="card-cover">
+            <div class="cov"><img class="work-img" src="./images/covers/sc-web.png" alt="Wenliang's Atelier 个人博客主页" loading="lazy" /></div>
+            <div class="tagline"><span>HTML5</span><span>单文件博客</span></div>
+          </div>
+          <div class="card-body">
+            <h3>Wenliang's Atelier · 单文件个人博客主页</h3>
+            <p>一个 index.html 装下全部样式与脚本：语义标签、Flex 卡片、留言表单、返回顶部和三项 JS 交互都在这页里。</p>
+            <div class="work-tech"><i>HTML5</i><i>CSS3</i><i>内联样式与脚本</i></div>
+          </div>
+        </article>
+        <article class="card work-card">
+          <div class="card-cover">
+            <div class="cov"><img class="work-img" src="./images/covers/sc-sound.png" alt="黑星空粒子开场动画" loading="lazy" /></div>
+            <div class="tagline"><span>Canvas</span><span>粒子</span></div>
+          </div>
+          <div class="card-body">
+            <h3>黑星空粒子开场：用 WebGL 把散点汇成人物线稿</h3>
+            <p>几千颗粒子按笔画顺序飞向锚点、连线渐次点亮，纯黑星空里加一层呼吸星点，右上角留着低调的 Skip。</p>
+            <div class="work-tech"><i>Three.js</i><i>ShaderMaterial</i><i>Bloom</i></div>
+          </div>
+        </article>
+        <article class="card work-card">
+          <div class="card-cover">
+            <div class="cov"><img class="work-img" src="./images/covers/sc-glass.png" alt="Liquid Glass 毛玻璃材质" loading="lazy" /></div>
+            <div class="tagline"><span>CSS3</span><span>毛玻璃</span></div>
+          </div>
+          <div class="card-body">
+            <h3>Liquid Glass 毛玻璃材质系统</h3>
+            <p>用 backdrop-filter、双层背景折射描边和 SVG 位移滤镜复刻液态玻璃，导航、卡片、弹层统一使用并带降级方案。</p>
+            <div class="work-tech"><i>backdrop-filter</i><i>SVG 滤镜</i><i>color-mix</i></div>
+          </div>
+        </article>
+        <article class="card work-card">
+          <div class="card-cover">
+            <div class="cov"><img class="work-img" src="./images/covers/sc-player.png" alt="背景音乐播放器与歌单管理" loading="lazy" /></div>
+            <div class="tagline"><span>HTML5 Audio</span><span>播放器</span></div>
+          </div>
+          <div class="card-body">
+            <h3>背景音乐播放器与歌单后台</h3>
+            <p>点一下才播放的玻璃底部播放条：进度拖动、上一首下一首、悬停展开音量；后台可增删歌曲、上下移动并即时同步。</p>
+            <div class="work-tech"><i>Audio API</i><i>localStorage</i><i>Flex</i></div>
+          </div>
+        </article>
+        <article class="card work-card">
+          <div class="card-cover">
+            <div class="cov"><img class="work-img" src="./images/covers/sc-pet.png" alt="桌面宠物坤坤" loading="lazy" /></div>
+            <div class="tagline"><span>CSS 动画</span><span>交互</span></div>
+          </div>
+          <div class="card-body">
+            <h3>桌面宠物「坤坤」与聊天助手</h3>
+            <p>照片切片做骨骼动画，单击跳篮球舞、双击弹出聊天框跟着他走位；拖拽放置、越界自动回弹，还有本地语料兜底。</p>
+            <div class="work-tech"><i>CSS Sprite</i><i>requestAnimationFrame</i><i>对话交互</i></div>
+          </div>
+        </article>
+        <article class="card work-card">
+          <div class="card-cover">
+            <div class="cov"><img class="work-img" src="./images/covers/sc-form.png" alt="留言板与表单验证" loading="lazy" /></div>
+            <div class="tagline"><span>Form</span><span>JS 校验</span></div>
+          </div>
+          <div class="card-body">
+            <h3>留言板与表单非空验证</h3>
+            <p>姓名、邮箱、留言三项必填；提交时用 JavaScript 判断空值与邮箱格式，不合格 alert 提示并阻止提交，通过后本地保存并即时上墙。</p>
+            <div class="work-tech"><i>form</i><i>alert 校验</i><i>本地存储</i></div>
+          </div>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- 留言联系：form 表单（姓名 / 邮箱 / 留言 / 提交按钮） -->
+  <section id="contact" class="home-block">
+    <div class="wrap">
+      <div class="sec-head">
+        <div>
+          <span class="eyebrow"><i class="dot"></i>Contact</span>
+          <h2 class="section-title">留言联系</h2>
+        </div>
+        <span class="sec-sub">姓名、邮箱、留言都要填哦</span>
+      </div>
+      <div class="gb-layout">
+        <form class="gb-form glass" id="gbForm" novalidate>
+          <h3>写下你的留言</h3>
+          <div class="gb-fields">
+            <input name="name" placeholder="你的名字 *" maxlength="24" autocomplete="name" />
+            <input name="mail" type="email" placeholder="你的邮箱 *" maxlength="60" autocomplete="email" />
+          </div>
+          <textarea name="text" placeholder="想说点什么… *" maxlength="500" rows="4"></textarea>
+          <div class="gb-form-foot">
+            <small id="gbCount">0 / 500</small>
+            <button class="btn btn-primary btn-sm" type="submit">贴上留言 →</button>
+          </div>
+        </form>
+        <aside class="gb-stats glass">
+          <div><b>2794183391@qq.com</b><span>联系邮箱</span></div>
+          <p>也可以直接发邮件给我。<br />留言会保存在本地浏览器里，刷新也还在。</p>
+        </aside>
+      </div>
+      <div class="gb-list" id="gbList"></div>
+    </div>
+  </section>
+
+</main>
+
+<!-- ============ 页脚：联系信息 + 版权符号 ============ -->
+<footer class="footer">
+  <div class="footer-inner">
+    <div class="footer-brand">
+      <span class="brand-mark small">
+        <img src="./images/avatar.png" alt="王文亮" style="width:100%;height:100%;object-fit:cover;border-radius:11px" />
+      </span>
+      <div>
+        <strong>Wenliang's Atelier</strong>
+        <p>喜欢写代码、做界面，把喜欢的东西一点点做到位。</p>
+      </div>
+    </div>
+    <div class="footer-cols">
+      <div>
+        <h4>导航</h4>
+        <a href="#/" data-scroll="home">首页</a>
+        <a href="#/" data-scroll="about">关于我</a>
+        <a href="#/" data-scroll="works">作品展示</a>
+        <a href="#/" data-scroll="contact">留言联系</a>
+      </div>
+      <div>
+        <h4>更多</h4>
+        <a href="#/music" data-link>背景音乐</a>
+        <a href="#/admin" data-link>后台管理</a>
+      </div>
+      <div>
+        <h4>联系我</h4>
+        <a href="mailto:2794183391@qq.com">2794183391@qq.com</a>
+        <span>QQ：2794183391</span>
+        <span>微信 / 支付宝：首页扫码</span>
+      </div>
+    </div>
+  </div>
+  <div class="footer-bottom">
+    <span>&copy; 2026 Wenliang's Atelier · 个人博客主页</span>
+    <span class="footer-stack">HTML5 · CSS3 · JavaScript</span>
+  </div>
+</footer>
+
+<!-- ============ 背景音乐：点一下才播放，播放后底部出现 QQ 音乐风格玻璃播放条 ============ -->
+<div class="player" id="player" data-open="false">
+  <div class="player-main">
+    <div class="pc-left">
+      <div class="pc-cover" id="pcCover"><span class="pc-disc"></span></div>
+      <div class="pc-meta">
+        <div class="pc-title-row">
+          <div class="pc-title" id="pcTitle">未在播放</div>
+          <span class="pc-heart" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M12 20s-7-4.4-7-9.3A4.2 4.2 0 0112 8a4.2 4.2 0 017 2.7C19 15.6 12 20 12 20z"/></svg></span>
+        </div>
+        <div class="pc-sub" id="pcSub">点击播放，让房间有点声音</div>
+      </div>
+    </div>
+    <div class="pc-center">
+      <div class="pc-controls">
+        <button class="pc-btn" id="pcPrev" aria-label="上一首"><svg viewBox="0 0 24 24"><path d="M6 5v14M20 5l-11 7 11 7z"/></svg></button>
+        <button class="pc-btn play" id="pcPlay" aria-label="播放"><svg viewBox="0 0 24 24"><path d="M7.5 4.8l12 7.2-12 7.2z"/></svg></button>
+        <button class="pc-btn" id="pcNext" aria-label="下一首"><svg viewBox="0 0 24 24"><path d="M18 5v14M4 5l11 7-11 7z"/></svg></button>
+      </div>
+      <div class="pc-progress">
+        <span class="pc-time" id="pcCur">0:00</span>
+        <div class="pc-bar" id="pcBar"><i id="pcFill"></i></div>
+        <span class="pc-time" id="pcDur">0:00</span>
+      </div>
+    </div>
+    <div class="pc-tools">
+      <button class="pc-tool" id="pcList" aria-label="列表" title="播放列表"><svg viewBox="0 0 24 24"><path d="M4 7h16M4 12h11M4 17h7"/></svg></button>
+      <div class="pc-volume">
+        <button class="pc-tool" id="pcMute" aria-label="静音" title="音量"><svg viewBox="0 0 24 24"><path d="M4 9.5h3.5L12 5.5v13L7.5 14.5H4z"/><path d="M16 9.5a3.6 3.6 0 010 5"/></svg></button>
+        <input type="range" id="pcVol" min="0" max="100" value="62" aria-label="音量" />
+      </div>
+      <button class="pc-tool pc-close" id="pcClose" aria-label="收起播放器" title="收起"><svg viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
+    </div>
+  </div>
+  <div class="player-list" id="playerList"></div>
+</div>
+
+<button class="player-fab" id="playerFab" aria-label="打开播放器">
+  <svg viewBox="0 0 24 24"><path d="M9 18V6l10-2v12"/><circle cx="6.5" cy="18" r="2.6"/><circle cx="16.5" cy="16" r="2.6"/></svg>
+</button>
+
+<!-- 三项 JS 交互之二：返回顶部按钮（固定在右下角，向下滚动超过 200px 后显示） -->
+<button type="button" class="back-top" id="backTop" aria-label="返回顶部" title="返回顶部">
+  <svg viewBox="0 0 24 24"><path d="M12 19V5M6 11l6-6 6 6"/></svg>
+</button>
+
+<!-- ============ 搜索 ============ -->
+<div class="modal" id="searchModal" aria-hidden="true">
+  <div class="modal-mask" data-close></div>
+  <div class="search-panel" role="dialog" aria-modal="true" aria-label="搜索">
+    <div class="search-input-wrap">
+      <svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="6.4"/><path d="M16 16l4.5 4.5"/></svg>
+      <input id="searchInput" placeholder="搜索文章、作品…" autocomplete="off" />
+      <kbd>Esc</kbd>
+    </div>
+    <div class="search-results" id="searchResults">
+      <p class="search-tip">输入关键词，试试「小提琴」「毛玻璃」「3ds Max」</p>
+    </div>
+  </div>
+</div>
+
+<!-- ============ 灯箱 ============ -->
+<div class="lightbox" id="lightbox" aria-hidden="true">
+  <div class="lb-mask" data-close></div>
+  <button class="lb-close" data-close aria-label="关闭"><svg viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
+  <button class="lb-nav prev" id="lbPrev" aria-label="上一张"><svg viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7"/></svg></button>
+  <figure class="lb-figure">
+    <img id="lbImg" alt="" />
+    <figcaption id="lbCap"></figcaption>
+  </figure>
+  <button class="lb-nav next" id="lbNext" aria-label="下一张"><svg viewBox="0 0 24 24"><path d="M9 5l7 7-7 7"/></svg></button>
+</div>
+
+<!-- ============ 二维码弹层 ============ -->
+<div class="qr-modal" id="qrModal" aria-hidden="true">
+  <div class="qr-mask" data-close></div>
+  <div class="qr-box" role="dialog" aria-modal="true">
+    <button class="qr-close" data-close aria-label="关闭"><svg viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
+    <img id="qrBig" alt="二维码" />
+    <p id="qrTip">扫码添加</p>
+  </div>
+</div>
+
+<div class="toast-wrap" id="toastWrap"></div>
+
+<!-- 全部 JavaScript 统一写在这个 <script> 标签内 -->
+<script>
+/*__JS__*/
+</script>
+</body>
+</html>
