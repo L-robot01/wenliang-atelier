@@ -859,6 +859,10 @@
       e.stopPropagation();
       show(v.style.opacity === '0' ? true : false);
     });
+    /* 首屏不下载视频：等开场动画结束（或点 Skip）后再加载播放，避免视频拖慢打开速度 */
+    document.addEventListener('startup:done', function () {
+      setTimeout(function () { if (v.style.opacity !== '0') show(true); }, 180);
+    }, { once: true });
     KR.bgVideo = {
       toggle: function () { if (btn) btn.click(); },
       play: function () { show(true); },
