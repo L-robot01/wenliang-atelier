@@ -2629,7 +2629,7 @@ body.startup-on { overflow: hidden; }
 <div class="bg" aria-hidden="true">
   <video class="bg-video" id="bgVideo" muted loop playsinline preload="none"
          poster="./images/wuyu-poster.jpg">
-    <source src="./images/media/wuyu.webm" type="video/webm" />
+    <source src="./images/media/wuyu-720.webm" type="video/webm" />
   </video>
   <div class="bg-veil"></div>
   <div class="orb orb-a"></div>
@@ -7560,10 +7560,19 @@ const MD = (function () {
       e.stopPropagation();
       show(v.style.opacity === '0' ? true : false);
     });
-    /* 首屏不下载视频：等开场动画结束（或点 Skip）后再加载播放，避免视频拖慢打开速度 */
-    document.addEventListener('startup:done', function () {
-      setTimeout(function () { if (v.style.opacity !== '0') show(true); }, 180);
-    }, { once: true });
+    /* 轻量背景视频约 220KB：页面解析完就开始下载（开场动画期间网络空闲），
+       开场结束或点 Skip 后立即播放；万一浏览器拦截自动播放，首次点击/触摸时再补播一次 */
+    v.preload = 'auto';
+    try { v.load(); } catch (e) {}
+    function startPlay() {
+      if (v.style.opacity === '0') return;
+      try {
+        var pr = v.play();
+        if (pr && pr.catch) pr.catch(function () {});
+      } catch (e) {}
+    }
+    document.addEventListener('startup:done', function () { setTimeout(startPlay, 120); }, { once: true });
+    document.addEventListener('pointerdown', function () { if (v.paused) startPlay(); }, { passive: true });
     KR.bgVideo = {
       toggle: function () { if (btn) btn.click(); },
       play: function () { show(true); },
