@@ -2760,7 +2760,7 @@ body.startup-on { overflow: hidden; }
           <span class="eyebrow"><i class="dot"></i>Works</span>
           <h2 class="section-title">作品展示</h2>
         </div>
-        <span class="sec-sub">六个亲手做过、并且真的在跑的 HTML 小作品</span>
+        <span class="sec-sub">七个亲手做过的课程作业与网页小作品</span>
       </div>
       <div class="works-flex">
         <article class="card work-card" data-href="#/post/atelier-blog" role="link" tabindex="0">
@@ -2775,27 +2775,39 @@ body.startup-on { overflow: hidden; }
             <span class="work-more">查看作品详情 →</span>
           </div>
         </article>
-        <article class="card work-card" data-href="#/post/starfield-intro" role="link" tabindex="0">
+        <article class="card work-card" data-href="#/post/nvyuan-site" role="link" tabindex="0">
           <div class="card-cover">
-            <div class="cov"><img class="work-img" src="./images/covers/sc-sound.png" alt="黑星空粒子开场动画" loading="lazy" /></div>
-            <div class="tagline"><span>Canvas</span><span>粒子</span></div>
+            <div class="cov"><img class="work-img" src="./images/covers/sc-campus.webp" alt="山东女子学院官网首页复现截图" loading="lazy" /></div>
+            <div class="tagline"><span>HTML5</span><span>综合大作业</span></div>
           </div>
           <div class="card-body">
-            <h3>黑星空粒子开场：用 WebGL 把散点汇成人物线稿</h3>
-            <p>几千颗粒子按笔画顺序飞向锚点、连线渐次点亮，纯黑星空里加一层呼吸星点，右上角留着低调的 Skip。</p>
-            <div class="work-tech"><i>Three.js</i><i>ShaderMaterial</i><i>Bloom</i></div>
+            <h3>山东女子学院官网复现 · 标签分析综合大作业</h3>
+            <p>先写标签分析报告，再用纯 HTML 复现官网首页：校徽与快速入口表格、校园 Banner、学校要闻列表、通知公告表和 iframe 内嵌快讯。</p>
+            <div class="work-tech"><i>HTML5</i><i>标签分析</i><i>表格与 iframe</i></div>
             <span class="work-more">查看作品详情 →</span>
           </div>
         </article>
-        <article class="card work-card" data-href="#/post/liquid-glass" role="link" tabindex="0">
+        <article class="card work-card" data-href="#/post/jingzhe-24" role="link" tabindex="0">
           <div class="card-cover">
-            <div class="cov"><img class="work-img" src="./images/covers/sc-glass.png" alt="Liquid Glass 毛玻璃材质" loading="lazy" /></div>
-            <div class="tagline"><span>CSS3</span><span>毛玻璃</span></div>
+            <div class="cov"><img class="work-img" src="./images/covers/sc-jingzhe.webp" alt="惊蛰春醒图二十四节气首页截图" loading="lazy" /></div>
+            <div class="tagline"><span>JavaScript</span><span>交互长卷</span></div>
           </div>
           <div class="card-body">
-            <h3>Liquid Glass 毛玻璃材质系统</h3>
-            <p>用 backdrop-filter、双层背景折射描边和 SVG 位移滤镜复刻液态玻璃，导航、卡片、弹层统一使用并带降级方案。</p>
-            <div class="work-tech"><i>backdrop-filter</i><i>SVG 滤镜</i><i>color-mix</i></div>
+            <h3>惊蛰 · 春醒图｜二十四节气交互长卷</h3>
+            <p>击三声春雷唤醒长卷，看三候图鉴、听合成春声、摇农谚签筒，再携签走进一亩田做五轮农事决策，最后领一张惊蛰田契。</p>
+            <div class="work-tech"><i>Canvas</i><i>Web Audio</i><i>jQuery</i></div>
+            <span class="work-more">查看作品详情 →</span>
+          </div>
+        </article>
+        <article class="card work-card" data-href="#/post/3dsmax-models" role="link" tabindex="0">
+          <div class="card-cover">
+            <div class="cov"><img class="work-img" src="./images/covers/sc-3dmax.webp" alt="3ds Max 农夫、双翼飞机与古建院落渲染图" loading="lazy" /></div>
+            <div class="tagline"><span>3ds Max</span><span>三维建模</span></div>
+          </div>
+          <div class="card-body">
+            <h3>3ds Max 三维建模作业：农夫、古建与双翼机</h3>
+            <p>带贴图的农夫角色、飞檐斗拱的古建院落、粉色双翼飞机三件作品，记录从大形体块、材质灯光到多视角渲染出图的过程。</p>
+            <div class="work-tech"><i>3ds Max</i><i>PBR 材质</i><i>渲染出图</i></div>
             <span class="work-more">查看作品详情 →</span>
           </div>
         </article>
@@ -3035,7 +3047,7 @@ const PALETTES = {
 
 /* ---------- 文章 ---------- */
 /* ---------- 作品集：把我做过的东西做成文章 ---------- */
-const POSTS_VER = 'works-2026-12a';
+const POSTS_VER = 'works-2026-12b';
 const POSTS = [
   {
     "slug": "atelier-blog",
@@ -3057,42 +3069,59 @@ const POSTS = [
     "featured": true
   },
   {
-    "slug": "starfield-intro",
-    "title": "黑星空粒子开场：用 WebGL 把散点汇成人物线稿",
-    "excerpt": "几千颗粒子按笔画顺序飞向锚点、邻域连线渐次点亮；纯黑星空里加两层呼吸星点，右上角只留一个低调的 Skip。",
+    "slug": "nvyuan-site",
+    "title": "山东女子学院官网复现 · 标签分析综合大作业",
+    "excerpt": "先拆官网的标签结构和栏目层级，再用纯 HTML 复现首页：校徽与快捷入口、校园 Banner、学校要闻列表、通知公告表和 iframe 内嵌快讯。",
     "category": "前端",
     "tags": [
-      "Three.js",
-      "WebGL",
-      "Shader",
-      "粒子动画"
+      "HTML5",
+      "标签分析",
+      "官网复现",
+      "综合大作业"
     ],
-    "date": "2026-12-20",
-    "views": 1420,
-    "likes": 88,
-    "cover": "night",
-    "image": "./images/covers/sc-sound.png",
-    "seed": 102,
+    "date": "2026-11-08",
+    "views": 860,
+    "likes": 64,
+    "cover": "sky",
+    "image": "./images/covers/sc-campus.webp",
+    "seed": 102
+  },
+  {
+    "slug": "jingzhe-24",
+    "title": "惊蛰 · 春醒图｜二十四节气交互长卷",
+    "excerpt": "击三声春雷唤醒长卷，看桃始华、仓庚鸣、鹰化为鸠，再携一支农谚签走进一亩田——把二十四节气做成能玩、能听、能种的网站。",
+    "category": "前端",
+    "tags": [
+      "HTML5",
+      "CSS3",
+      "JavaScript",
+      "二十四节气"
+    ],
+    "date": "2026-12-22",
+    "views": 1030,
+    "likes": 82,
+    "cover": "mint",
+    "image": "./images/covers/sc-jingzhe.webp",
+    "seed": 103,
     "featured": true
   },
   {
-    "slug": "liquid-glass",
-    "title": "Liquid Glass 毛玻璃材质系统",
-    "excerpt": "只写一句 backdrop-filter 只会得到灰色塑料片。真正像玻璃，需要双层折射描边、五层内阴影、SVG 位移滤镜和一套统一变量。",
-    "category": "前端",
+    "slug": "3dsmax-models",
+    "title": "3ds Max 三维建模作业：农夫、古建与双翼机",
+    "excerpt": "从带贴图的农夫角色，到飞檐斗拱的古建院落和粉色双翼飞机，记录 3ds Max 里建模、调材质灯光和渲染出图的过程。",
+    "category": "三维",
     "tags": [
-      "CSS3",
-      "backdrop-filter",
-      "SVG 滤镜",
-      "设计系统"
+      "3ds Max",
+      "三维建模",
+      "材质灯光",
+      "渲染"
     ],
-    "date": "2026-12-18",
-    "views": 1310,
-    "likes": 79,
+    "date": "2026-12-16",
+    "views": 780,
+    "likes": 58,
     "cover": "rose",
-    "image": "./images/covers/sc-glass.png",
-    "seed": 103,
-    "featured": true
+    "image": "./images/covers/sc-3dmax.webp",
+    "seed": 104
   },
   {
     "slug": "netease-player",
@@ -4423,6 +4452,142 @@ CONTENT['guestbook-form'] = [
   "## 五、收获",
   "",
   "表单校验看起来简单，但把「提示要清楚、阻止提交要彻底、成功后有反馈」三件事都做到位，用户才不会疑惑。"
+];
+
+CONTENT['nvyuan-site'] = [
+  "这是网页设计课程的综合大作业：先对山东女子学院官网做标签分析，再用纯 HTML 把首页复现出来。作业包里有两份东西——《标签分析报告》文档、复现页面 `女院官网仿写.html` 和配套的 `news.html`。",
+  "",
+  "## 一、先拆页面：标签都干了什么",
+  "",
+  "做复现之前，我把官网首页的标签按功能列了一遍：",
+  "",
+  "- `table` / `tr` / `td`：头部用表格布局，左边放校徽，右边放校名和快速入口；",
+  "- `h1` / `h2` / `p`：站点标题、栏目标题和说明文字；",
+  "- `a`：快速入口、新闻标题、通知标题的跳转链接；",
+  "- `img`：校徽和校园 Banner 大图，用 `src` 指定相对路径；",
+  "- `ul` / `li`：学校要闻列表；",
+  "- `table` 里的 `th` / `td`：通知公告的标题与发布日期；",
+  "- `form` / `input` / `submit`：站内搜索；",
+  "- `iframe`：内嵌「校园快讯」子页面 `news.html`；",
+  "- `hr`：分隔头部、正文与页脚。",
+  "",
+  "分析时最明显的感受是：旧式官网大量用表格排版，结构和样式混在一起，读起来很清楚，但也很难适配手机。现代页面更推荐用语义标签（`header`、`nav`、`main`、`section`、`footer`）加 CSS 布局。",
+  "",
+  "## 二、复现页面的结构",
+  "",
+  "复现页面按官网从上到下还原：",
+  "",
+  "```text",
+  "头部表格（校徽 + 校名 + 快速入口）",
+  "hr 分隔线",
+  "校园 Banner 大图",
+  "学校要闻（无序列表，标题 + 日期）",
+  "通知公告（带边框表格：通知标题 / 发布日期）",
+  "站内搜索（GET 表单 + 文本框 + 搜索按钮）",
+  "校园快讯（iframe 内嵌 news.html）",
+  "页脚（联系电话）",
+  "```",
+  "",
+  "这次作业的要求就是**只用 HTML 标签，不写 CSS**，所以边框、间距、字号都靠标签自带属性（比如 `border`、`cellpadding`、`width`、`height`）来撑。",
+  "",
+  "## 三、几个容易忽略的小坑",
+  "",
+  "- **路径要相对**：`banner.jpg`、`校徽.png`、`news.html` 都和页面放在同一目录，复制作业时整包带走才能显示；",
+  "- **图片比例**：Banner 用宽 1500、高 200，拉伸不算明显；校徽按宽 200、高 120 放，避免变形；",
+  "- **iframe 尺寸**：给 `news.html` 单独设了宽 780、高 200，并写了「浏览器不支持 iframe」的兜底文字；",
+  "- **日期与字符**：新闻和公告里的日期统一格式，标题里的空格、符号逐个核对，避免链接文字错位。",
+  "",
+  "## 四、收获",
+  "",
+  "这次作业让我把常用 HTML 标签完整用了一遍，也第一次意识到**结构和样式分离**的意义：纯标签能让页面跑起来，但想好看、好维护，还是得上 CSS。后来做个人博客时，我直接用了语义标签 + 统一变量的写法，大概就是从这次复盘里来的。"
+];
+
+CONTENT['jingzhe-24'] = [
+  "《惊蛰 · 春醒图》是 Web 前端开发技术的期末作品，主题是二十四节气里的第三个节气——惊蛰。它不是一个单页 demo，而是三个能互相跳转的页面：`index.html` 击鼓唤春、`topic.html` 物候志、`experience.html` 一亩田。",
+  "",
+  "## 一、先定叙事：唤醒、认识、体验",
+  "",
+  "节气内容很容易做成静态科普，所以我把整条动线设计成一次「下田」：",
+  "",
+  "1. 首页：先击三声雷，把沉睡的土地唤醒；",
+  "2. 物候志：看三候、听春声、摇农谚签、拖北纬线；",
+  "3. 一亩田：带着签下田，做完五轮农事决策，最后拿到一张田契。",
+  "",
+  "页面整体用米色宣纸底、草木绿和朱红印章色，插画和图表都是代码画的，没有用外部图片。jQuery 3.7.1 本地化放在 `js/lib/` 里，断网也能运行。",
+  "",
+  "## 二、首页：击鼓唤春与地下一尺",
+  "",
+  "- **击鼓**：点「击鼓」或按空格 / 回车，雷声数从 0 涨到 3，画面分四级变化——桃枝初醒、表土裂开、仓庚出林、蚯蚓穿土、桃花满树；每击一次还有一道金色弹性波从地表压进土层。三声之后按钮变成「入卷」，跳转物候志。",
+  "- **地下一尺**：首屏左下角的下探卡分三档——表土·三寸、一尺·蛰虫、三尺·根际。拖动滑杆时，长卷剖面对应土层亮起探照带，右侧探尺跳档，卡片里的名称和解说跟着切换。",
+  "- **土中热点**：冻土裂缝、宿麦根、蛰虫土室、蚯蚓穿土、暗沟水脉五个小圆点，悬停、聚焦或点击会弹出提示卡；唤醒等级不够时写「仍在蛰伏」，到了等级才变成「已醒」和对应的农事含义。",
+  "- **田声**：环境音可以单独开关，不抢雷声；所有声音都在用户第一次点击之后才启动，符合浏览器的自动播放策略。",
+  "",
+  "## 三、物候志：看、听、摇、拖、翻",
+  "",
+  "`topic.html` 是内容最密的一页，六个小节各对应一种交互：",
+  "",
+  "- **三候图鉴**：桃始华、仓庚鸣、鹰化为鸠，每一候配原文、释义和出处；",
+  "- **耳朵辨候**：用 Web Audio 现场合成三段春声（风过花枝、黄鹂三连、布谷双声），三张听候卡随机排位，听完选候名，即时给对错；",
+  "- **农谚签筒**：开页先送一支「今日签」，点「摇一签」签筒抖动出签，可以按北方 / 南方 / 南北通用和关键词筛选；签面底部能「把这一签带到田里」；",
+  "- **一条北纬线**：拖动滑杆或点北纬 36° / 32° / 23° 三枚刻度，同一天的田景从黄河流域麦田过渡到岭南水田，右侧同步切换天时、农事、农谚；",
+  "- **两块田的底账**：北田旱作和南田稻区用六维对照表放在一起看；",
+  "- **农书与农器**：六部农书的书脊和犁、耙、耧车、水车四件线描农器。",
+  "",
+  "## 四、一亩田：五轮经营与田契",
+  "",
+  "`experience.html` 是一个轻量经营游戏：",
+  "",
+  "- 选北田（黄河流域·宿麦）或南田（岭南稻区·育秧）；从物候志带签过来时，会显示「田头签」的原句和释义；",
+  "- 五轮经营，三天一轮，每轮给出候次、天气、农谚和三个选项；",
+  "- 右上角三条田况——墒情、苗势、农时——随选择即时涨落，左侧田景 Canvas 同步换天色、水土色和苗高；",
+  "- 每次选择都会标出「合于古法 / 尚可 / 失当」，并给出后果和古法依据；如果带来的签正好应这一轮，还会多一条「谚验 / 未验」；",
+  "- 五轮结束后给出收成档位、评语和五轮复盘，并现场画出一张 1600×2240 的「惊蛰田契」，可以一键下载 PNG。",
+  "",
+  "## 五、工程上的几个处理",
+  "",
+  "- **数据集中**：三候、农谚、农书、农器、北纬线、辨候、五轮玩法全部放在 `js/data.js`，页面脚本只负责渲染和交互；",
+  "- **演示参数**：支持 `?static=1` 跳过入场动画，`?wake=0~3`、`?depth=0~2`、`?belt=0~2`、`?region=north|south`、`?pick=0~2`、`?slip=1~12` 等参数直达某个状态，方便截图和汇报；",
+  "- **响应式**：宽屏是横向长卷，窄屏（≤620px）自动改成纵向堆叠，移动端也能完成击鼓和五轮经营。",
+  "",
+  "## 六、内容口径与收获",
+  "",
+  "三候和名解照录《月令七十二候集解》与《逸周书·时训解》，「鹰化为鸠」特别注明是古人的物候类比，不是现代物种变化；农谚统一标注「民间流传，未详出处」，签文只供阅读，不当史料引用。",
+  "",
+  "做完最大的收获是：**内容型页面也需要节奏**。先让用户动手（击鼓），再给他看和听，最后让他做决策，节气知识才不是一段读完就忘的文字。"
+];
+
+CONTENT['3dsmax-models'] = [
+  "这是 3ds Max 课程的作业合集。除了早期练手的小提琴、戒指、挂钟和风扇，这学期主要完成了三件带材质、灯光和最终渲染的作品：农夫角色、古建院落和粉色双翼飞机。",
+  "",
+  "## 一、农夫：从大形体块到材质贴图",
+  "",
+  "农夫是这组里细节最多的一件。流程上先抓大形：斗笠、圆滚滚的身体、背带裤、靴子和手里的草叉先按比例摆好，再逐步加五官、背带扣、口袋、苹果、木桶和竹篮这些装饰。",
+  "",
+  "材质用的是 PBR 贴图（基础色、法线、粗糙度、金属度），木桶和木箱的纹理要顺着木纹方向铺，苹果则靠高光和粗糙度做出表皮的光泽。背景选粉色，和橙黄斗笠、蓝裤子形成对比，最后输出 1280×1280 的渲染图。",
+  "",
+  "## 二、古建院落：重复结构最考验耐心",
+  "",
+  "古建房子最难的是屋顶：一层层瓦片要顺着屋面弧度排，飞檐要起翘，斗拱、梁柱和门窗的比例也要对。我的做法是先把单体瓦片、斗拱做对，再用阵列 / 实例把重复结构铺满；屋脊、柱础、石台基这些「收边」的地方单独调整。",
+  "",
+  "上色时用青绿色屋面配白墙、木色门窗，接近北方传统院落的配色。渲染时分别出了 3/4 视角、正立面和顶视图——正视图看比例，顶视图检查院落布局，3/4 视角用来看整体效果。",
+  "",
+  "## 三、粉色双翼飞机：低面数建模",
+  "",
+  "飞机是一次数不多的低模练习：机身是拉长的胶囊体，上下两层薄板做机翼，圆柱做支柱和轮子，机头用倒角代替复杂曲面。",
+  "",
+  "低模最怕比例错，所以我先搭骨架再补面：把机身、机翼、支柱的位置和比例定下来，细节才有意义；布线沿着机身长轴走，边缘加支撑线，这样加平滑时不会被拉成一颗花生。涂装用粉白两色，输出 1280×864 的渲染图。",
+  "",
+  "## 四、其他课程练习",
+  "",
+  "- **小提琴**：琴身先用样条线画半边轮廓，加 Symmetry 镜像，再 Extrude 出厚度、TurboSmooth 收边；f 孔用 ProBoolean 从面板上挖出来；",
+  "- **戒指与挂钟**：主要练旋转成型、环形阵列和细节倒角；",
+  "- **风扇**：练基础机械结构的组合与旋转复制。",
+  "",
+  "## 五、流程与收获",
+  "",
+  "这组作业走完的都是同一套流程：**参考图对位 → 大形体块 → 细节 → UV 与贴图 → 材质灯光 → 多视角检查 → 渲染出图**。",
+  "",
+  "最大的体会是「先大后小」：大的比例不对，细节做得再多也救不回来；而材质和灯光决定的是「像不像真的」，不是把颜色随便填上就行。"
 ];
 
 ;
