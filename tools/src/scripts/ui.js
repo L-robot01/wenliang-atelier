@@ -859,7 +859,7 @@
       e.stopPropagation();
       show(v.style.opacity === '0' ? true : false);
     });
-    /* 轻量背景视频约 220KB：页面解析完就开始下载（开场动画期间网络空闲），
+    /* 背景视频 1080p 约 2.6MB（720p WebM 兜底）：页面解析完就开始下载（开场动画期间网络空闲），
        开场结束或点 Skip 后立即播放；万一浏览器拦截自动播放，首次点击/触摸时再补播一次 */
     v.preload = 'auto';
     try { v.load(); } catch (e) {}
