@@ -20,7 +20,7 @@
   /* ---------------- 登录 ---------------- */
   /* 登录页两侧角色：直接使用官方立绘（圆形裁切），不再手绘 SVG */
   function peekerSVG(tone) {
-    var src = tone === 'mei' ? './images/sheep_mei.png' : './images/sheep_xi.png';
+    var src = tone === 'mei' ? './images/sheep_mei.webp' : './images/sheep_xi.webp';
     return '<img class="peeker-img" src="' + src + '" alt="" draggable="false" />';
   }
 
@@ -28,7 +28,7 @@
     return '<section class="view"><div class="wrap">' +
       '<div class="admin-login-wrap">' +
         '<div class="admin-login glass">' +
-          '<div class="brand-mark admin-avatar"><img src="./images/avatar.png" alt="王文亮" /></div>' +
+          '<div class="brand-mark admin-avatar"><img src="./images/avatar.webp" alt="王文亮" /></div>' +
           '<h2>登录管理后台</h2>' +
           '<p>Wenliang\'s Atelier · 管理后台</p>' +
           '<form id="loginForm">' +
@@ -42,6 +42,8 @@
               '</div>' +
             '</div>' +
             '<button class="btn btn-primary" type="submit" style="width:100%;margin-top:8px">进入后台</button>' +
+            '<p class="login-hint">演示账号 <code>18853937448</code> · 密码 <code>123456</code></p>' +
+            '<p class="login-err" id="loginErr" role="alert"></p>' +
           '</form>' +
         '</div>' +
       '</div>' +
@@ -128,7 +130,7 @@
     return '<section class="view"><div class="wrap">' +
       '<div class="admin-shell">' +
         '<aside class="admin-side glass">' +
-          '<div class="admin-user"><div class="av"><img src="./images/avatar.png" alt="" /></div><div><b>王文亮</b><span>超级管理员</span></div></div>' +
+          '<div class="admin-user"><div class="av"><img src="./images/avatar.webp" alt="" /></div><div><b>王文亮</b><span>超级管理员</span></div></div>' +
           '<nav class="admin-nav">' + nav +
             '<a href="#/" class="logout">' + ICO.ext + '查看前台</a>' +
             '<a href="#/" id="logoutBtn" class="logout">' + ICO.logout + '退出登录</a>' +
@@ -458,12 +460,19 @@
         e.preventDefault();
         const u = login.user.value.trim();
         const p = login.pass.value.trim();
+        const errEl = $('#loginErr');
+        const btn = login.querySelector('button[type="submit"]');
         if (u === '18853937448' && p === '123456') {
-          sessionStorage.setItem(AUTH, '1');
+          try { sessionStorage.setItem(AUTH, '1'); }
+          catch (err) { if (errEl) errEl.textContent = '浏览器禁用了本地存储，无法登录后台'; return; }
+          if (errEl) errEl.textContent = '';
+          if (btn) { btn.disabled = true; btn.textContent = '正在进入后台…'; }
           KR.toast('欢迎回来，王文亮');
           KR.render();
         } else {
-          KR.toast('账号或密码不对，试试 18853937448 / 123456');
+          const msg = '账号或密码不对，演示账号 18853937448 / 密码 123456';
+          if (errEl) errEl.textContent = msg;
+          KR.toast(msg);
           login.classList.remove('shake');
           void login.offsetWidth;
           login.classList.add('shake');

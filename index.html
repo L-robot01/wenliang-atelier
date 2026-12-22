@@ -2354,6 +2354,18 @@ body[data-view="admin"] main { padding-bottom: 40px; }
 .work-tech i { font-style: normal; font-size: 11px; font-weight: 600; padding: 3px 9px; border-radius: 99px; background: var(--accent-soft); color: var(--accent); }
 
 
+/* ============================================================
+   40. 作品卡可点击提示 / 后台登录提示
+   ============================================================ */
+.works-flex .work-card[data-href] { cursor: pointer; }
+.work-card:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }
+.work-more { margin-top: 12px; font-size: 12px; font-weight: 600; color: var(--accent); letter-spacing: .02em; }
+.admin-login .login-hint, .admin-login .login-err { margin: 14px 0 0; font-size: 12px; line-height: 1.7; }
+.admin-login .login-hint { color: var(--ink-3); }
+.admin-login .login-hint code { font: inherit; background: var(--accent-soft); color: var(--accent); padding: 1px 6px; border-radius: 6px; }
+.admin-login .login-err { margin-top: 6px; min-height: 16px; color: #e5484d; }
+
+
 /* ===== styles/startup.css ===== */
 /* 首屏遮罩：CSS 直接渲染防止主界面闪现；6s 后自动淡出兜底（JS 失败也不黑屏） */
 #suBoot {
@@ -2633,7 +2645,7 @@ body.startup-on { overflow: hidden; }
 <header class="nav" id="nav">
   <a class="brand" href="#/" data-link>
     <span class="brand-mark brand-avatar">
-      <img src="./images/avatar.png" alt="王文亮" />
+      <img src="./images/avatar.webp" alt="王文亮" />
     </span>
     <span class="brand-text">
       <strong>Wenliang's Atelier</strong>
@@ -2692,7 +2704,7 @@ body.startup-on { overflow: hidden; }
         <div class="hero-card">
           <div class="glass">
             <div class="avatar-wrap">
-              <div class="avatar"><div class="avatar-ring"></div><img src="./images/avatar.png" alt="王文亮" /></div>
+              <div class="avatar"><div class="avatar-ring"></div><img src="./images/avatar.webp" alt="王文亮" /></div>
               <div class="avatar-meta">
                 <h3>王文亮</h3>
                 <p>前端 / 全栈 · 山东临沂</p>
@@ -2751,7 +2763,7 @@ body.startup-on { overflow: hidden; }
         <span class="sec-sub">六个亲手做过、并且真的在跑的 HTML 小作品</span>
       </div>
       <div class="works-flex">
-        <article class="card work-card">
+        <article class="card work-card" data-href="#/post/atelier-blog" role="link" tabindex="0">
           <div class="card-cover">
             <div class="cov"><img class="work-img" src="./images/covers/sc-web.png" alt="Wenliang's Atelier 个人博客主页" loading="lazy" /></div>
             <div class="tagline"><span>HTML5</span><span>单文件博客</span></div>
@@ -2760,9 +2772,10 @@ body.startup-on { overflow: hidden; }
             <h3>Wenliang's Atelier · 单文件个人博客主页</h3>
             <p>一个 index.html 装下全部样式与脚本：语义标签、Flex 卡片、留言表单、返回顶部和三项 JS 交互都在这页里。</p>
             <div class="work-tech"><i>HTML5</i><i>CSS3</i><i>内联样式与脚本</i></div>
+            <span class="work-more">查看作品详情 →</span>
           </div>
         </article>
-        <article class="card work-card">
+        <article class="card work-card" data-href="#/post/starfield-intro" role="link" tabindex="0">
           <div class="card-cover">
             <div class="cov"><img class="work-img" src="./images/covers/sc-sound.png" alt="黑星空粒子开场动画" loading="lazy" /></div>
             <div class="tagline"><span>Canvas</span><span>粒子</span></div>
@@ -2771,9 +2784,10 @@ body.startup-on { overflow: hidden; }
             <h3>黑星空粒子开场：用 WebGL 把散点汇成人物线稿</h3>
             <p>几千颗粒子按笔画顺序飞向锚点、连线渐次点亮，纯黑星空里加一层呼吸星点，右上角留着低调的 Skip。</p>
             <div class="work-tech"><i>Three.js</i><i>ShaderMaterial</i><i>Bloom</i></div>
+            <span class="work-more">查看作品详情 →</span>
           </div>
         </article>
-        <article class="card work-card">
+        <article class="card work-card" data-href="#/post/liquid-glass" role="link" tabindex="0">
           <div class="card-cover">
             <div class="cov"><img class="work-img" src="./images/covers/sc-glass.png" alt="Liquid Glass 毛玻璃材质" loading="lazy" /></div>
             <div class="tagline"><span>CSS3</span><span>毛玻璃</span></div>
@@ -2782,9 +2796,10 @@ body.startup-on { overflow: hidden; }
             <h3>Liquid Glass 毛玻璃材质系统</h3>
             <p>用 backdrop-filter、双层背景折射描边和 SVG 位移滤镜复刻液态玻璃，导航、卡片、弹层统一使用并带降级方案。</p>
             <div class="work-tech"><i>backdrop-filter</i><i>SVG 滤镜</i><i>color-mix</i></div>
+            <span class="work-more">查看作品详情 →</span>
           </div>
         </article>
-        <article class="card work-card">
+        <article class="card work-card" data-href="#/post/netease-player" role="link" tabindex="0">
           <div class="card-cover">
             <div class="cov"><img class="work-img" src="./images/covers/sc-player.png" alt="背景音乐播放器与歌单管理" loading="lazy" /></div>
             <div class="tagline"><span>HTML5 Audio</span><span>播放器</span></div>
@@ -2793,9 +2808,10 @@ body.startup-on { overflow: hidden; }
             <h3>背景音乐播放器与歌单后台</h3>
             <p>点一下才播放的玻璃底部播放条：进度拖动、上一首下一首、悬停展开音量；后台可增删歌曲、上下移动并即时同步。</p>
             <div class="work-tech"><i>Audio API</i><i>localStorage</i><i>Flex</i></div>
+            <span class="work-more">查看作品详情 →</span>
           </div>
         </article>
-        <article class="card work-card">
+        <article class="card work-card" data-href="#/post/kun-pet" role="link" tabindex="0">
           <div class="card-cover">
             <div class="cov"><img class="work-img" src="./images/covers/sc-pet.png" alt="桌面宠物坤坤" loading="lazy" /></div>
             <div class="tagline"><span>CSS 动画</span><span>交互</span></div>
@@ -2804,9 +2820,10 @@ body.startup-on { overflow: hidden; }
             <h3>桌面宠物「坤坤」与聊天助手</h3>
             <p>照片切片做骨骼动画，单击跳篮球舞、双击弹出聊天框跟着他走位；拖拽放置、越界自动回弹，还有本地语料兜底。</p>
             <div class="work-tech"><i>CSS Sprite</i><i>requestAnimationFrame</i><i>对话交互</i></div>
+            <span class="work-more">查看作品详情 →</span>
           </div>
         </article>
-        <article class="card work-card">
+        <article class="card work-card" data-href="#/post/guestbook-form" role="link" tabindex="0">
           <div class="card-cover">
             <div class="cov"><img class="work-img" src="./images/covers/sc-form.png" alt="留言板与表单验证" loading="lazy" /></div>
             <div class="tagline"><span>Form</span><span>JS 校验</span></div>
@@ -2815,6 +2832,7 @@ body.startup-on { overflow: hidden; }
             <h3>留言板与表单非空验证</h3>
             <p>姓名、邮箱、留言三项必填；提交时用 JavaScript 判断空值与邮箱格式，不合格 alert 提示并阻止提交，通过后本地保存并即时上墙。</p>
             <div class="work-tech"><i>form</i><i>alert 校验</i><i>本地存储</i></div>
+            <span class="work-more">查看作品详情 →</span>
           </div>
         </article>
       </div>
@@ -2860,7 +2878,7 @@ body.startup-on { overflow: hidden; }
   <div class="footer-inner">
     <div class="footer-brand">
       <span class="brand-mark small">
-        <img src="./images/avatar.png" alt="王文亮" style="width:100%;height:100%;object-fit:cover;border-radius:11px" />
+        <img src="./images/avatar.webp" alt="王文亮" style="width:100%;height:100%;object-fit:cover;border-radius:11px" />
       </span>
       <div>
         <strong>Wenliang's Atelier</strong>
@@ -2994,7 +3012,7 @@ const SITE = {
   author: '王文亮',
   bio: '山东临沂人，2023 年进入济宁学院读专科，专升本来到了山东女子学院。喜欢写代码、做界面，把喜欢的东西一点点做到位。',
   avatarText: '王',
-  avatar: './images/avatar.png',
+  avatar: './images/avatar.webp',
   email: '2794183391@qq.com',
   startYear: 2023,
   location: '山东临沂 · 中国',
@@ -3017,88 +3035,119 @@ const PALETTES = {
 
 /* ---------- 文章 ---------- */
 /* ---------- 作品集：把我做过的东西做成文章 ---------- */
-const POSTS_VER = 'works-2026-11b';
+const POSTS_VER = 'works-2026-12a';
 const POSTS = [
   {
-    slug: '3dsmax-violin',
-    title: '3ds Max 小提琴建模：从一条样条线到一把能转着看的琴',
-    excerpt: '先是画不圆的琴身轮廓，再是拉不出弧度的面板。这篇记录我用样条线 + 曲面挤出做小提琴的完整过程，包括几次重做的原因。',
-    category: '三维建模',
-    tags: ['3ds Max', '样条线', '建模'],
-    date: '2026-11-14',
-    views: 1860,
-    likes: 92,
-    cover: 'violet',
-    image: './images/covers/violin.jpg',
-    seed: 101,
-    featured: true
+    "slug": "atelier-blog",
+    "title": "Wenliang's Atelier · 单文件个人博客主页",
+    "excerpt": "把整套样式和脚本收进一个 index.html：语义标签、Flex 作品卡、留言表单校验、返回顶部与三项 JavaScript 交互，都在这页里。",
+    "category": "前端",
+    "tags": [
+      "HTML5",
+      "CSS3",
+      "JavaScript",
+      "单文件"
+    ],
+    "date": "2026-12-22",
+    "views": 1680,
+    "likes": 96,
+    "cover": "sky",
+    "image": "./images/covers/sc-web.png",
+    "seed": 101,
+    "featured": true
   },
   {
-    slug: 'dorm-video',
-    title: '《宿舍里的休闲时刻》：一台电脑剪完的打板、去字与调色',
-    excerpt: '从一条手机拍的素材，到有打板片头、没有水印、字幕干净的成片。把剪辑里最费时间的三个环节拆开讲清楚。',
-    category: '影像',
-    tags: ['剪辑', 'ffmpeg', '短片'],
-    date: '2026-11-14',
-    views: 2430,
-    likes: 138,
-    cover: 'sunset',
-    image: './images/covers/video.jpg',
-    seed: 102,
-    featured: true
+    "slug": "starfield-intro",
+    "title": "黑星空粒子开场：用 WebGL 把散点汇成人物线稿",
+    "excerpt": "几千颗粒子按笔画顺序飞向锚点、邻域连线渐次点亮；纯黑星空里加两层呼吸星点，右上角只留一个低调的 Skip。",
+    "category": "前端",
+    "tags": [
+      "Three.js",
+      "WebGL",
+      "Shader",
+      "粒子动画"
+    ],
+    "date": "2026-12-20",
+    "views": 1420,
+    "likes": 88,
+    "cover": "night",
+    "image": "./images/covers/sc-sound.png",
+    "seed": 102,
+    "featured": true
   },
   {
-    slug: 'campus-site',
-    title: '女院官网综合大作业：六个页面的信息架构与栅格',
-    excerpt: '首页、列表、详情、加入我们……一套多页面静态站最容易散架的地方不是配色，而是每页各写一套间距。',
-    category: '前端',
-    tags: ['HTML', 'CSS', '信息架构'],
-    date: '2026-11-08',
-    views: 1290,
-    likes: 77,
-    cover: 'sky',
-    image: './images/covers/web.jpg',
-    seed: 103,
-    featured: true
+    "slug": "liquid-glass",
+    "title": "Liquid Glass 毛玻璃材质系统",
+    "excerpt": "只写一句 backdrop-filter 只会得到灰色塑料片。真正像玻璃，需要双层折射描边、五层内阴影、SVG 位移滤镜和一套统一变量。",
+    "category": "前端",
+    "tags": [
+      "CSS3",
+      "backdrop-filter",
+      "SVG 滤镜",
+      "设计系统"
+    ],
+    "date": "2026-12-18",
+    "views": 1310,
+    "likes": 79,
+    "cover": "rose",
+    "image": "./images/covers/sc-glass.png",
+    "seed": 103,
+    "featured": true
   },
   {
-    slug: 'sound-detective',
-    title: '声音小侦探：用 Web Audio 做一个能听声辨位的小游戏',
-    excerpt: '没有一张图片，全靠声音判断方位。这个作业让我第一次认真读了 PannerNode 和 HRTF 的文档。',
-    category: '前端',
-    tags: ['Web Audio', '小游戏', '交互'],
-    date: '2026-11-13',
-    views: 980,
-    likes: 64,
-    cover: 'mint',
-    image: './images/covers/sound.jpg',
-    seed: 104
+    "slug": "netease-player",
+    "title": "背景音乐播放器与歌单后台",
+    "excerpt": "点一下才播放的玻璃底部播放条：进度拖动、上一首下一首、悬停展开音量；后台可增删歌曲、上下移动并即时同步。",
+    "category": "前端",
+    "tags": [
+      "HTML5 Audio",
+      "网易云音乐",
+      "localStorage",
+      "播放器"
+    ],
+    "date": "2026-12-16",
+    "views": 1180,
+    "likes": 71,
+    "cover": "mint",
+    "image": "./images/covers/sc-player.png",
+    "seed": 104
   },
   {
-    slug: 'biplane-model',
-    title: '双翼飞机模型：3ds Max 低面数建模的手感练习',
-    excerpt: '低模最考验对结构的理解：哪里该留线、哪里可以偷懒。一次把机身、机翼、支柱全部对上的练习。',
-    category: '三维建模',
-    tags: ['3ds Max', '低模', '硬表面'],
-    date: '2026-11-10',
-    views: 760,
-    likes: 41,
-    cover: 'night',
-    image: './images/covers/biplane.jpg',
-    seed: 105
+    "slug": "kun-pet",
+    "title": "桌面宠物「坤坤」与聊天助手",
+    "excerpt": "用照片切片拼出骨骼动画：单击运球跳舞、双击弹出聊天框，拖拽放置、越界回弹；聊天框还会自动找他旁边的空位。",
+    "category": "交互",
+    "tags": [
+      "CSS 动画",
+      "requestAnimationFrame",
+      "桌面宠物",
+      "聊天"
+    ],
+    "date": "2026-12-14",
+    "views": 1560,
+    "likes": 105,
+    "cover": "violet",
+    "image": "./images/covers/sc-pet.png",
+    "seed": 105,
+    "featured": true
   },
   {
-    slug: 'this-blog',
-    title: '这个博客是怎么搭的：纯 HTML 复刻一套毛玻璃站点',
-    excerpt: '没有框架、没有构建，双击 index.html 就能跑。记录液态玻璃、视频背景、便利贴说说和后台是怎么拼起来的。',
-    category: '前端',
-    tags: ['HTML', 'CSS', 'JavaScript', '毛玻璃'],
-    date: '2026-11-16',
-    views: 3120,
-    likes: 176,
-    cover: 'rose',
-    image: './images/covers/glass.jpg',
-    seed: 106
+    "slug": "guestbook-form",
+    "title": "留言板与表单非空验证",
+    "excerpt": "姓名、邮箱、留言三项必填；提交时用 JavaScript 判断空值与邮箱格式，不合格 alert 提示并阻止提交，通过后保存在本地并即时上墙。",
+    "category": "前端",
+    "tags": [
+      "表单",
+      "JavaScript",
+      "交互",
+      "本地存储"
+    ],
+    "date": "2026-12-12",
+    "views": 990,
+    "likes": 54,
+    "cover": "sunset",
+    "image": "./images/covers/sc-form.png",
+    "seed": 106
   }
 ];
 
@@ -4115,6 +4164,267 @@ CONTENT['this-blog'] = [
   '这个站我改了很多轮。最有价值的不是某一段 CSS，而是把「一个想法 → 能跑的东西」这条路走顺了。'
 ];
 
+CONTENT['atelier-blog'] = [
+  "你现在看到的首页，就是「Wenliang’s Atelier · 单文件个人博客主页」这件作品本身：一个 `index.html` 里装着整套样式、脚本和页面结构，没有引入前端框架，双击就能跑。",
+  "",
+  "这篇把它为什么长成这样、以及几个踩过的坑记下来。",
+  "",
+  "## 一、为什么做成单文件",
+  "",
+  "一开始站点也拆成过 CSS、JS 多个文件，改起来方便，但交作业和迁移时很麻烦：只要漏掉一个资源，整页样式就丢了。后来我把结构收进同一份 HTML：",
+  "",
+  "- CSS 统一写在 `<style>` 里，JavaScript 统一写在 `<script>` 里；",
+  "- 页面骨架使用静态语义标签：`header`、`nav`、`main`、`section`、`article`、`form`、`footer`；",
+  "- 图片统一放在 `images/` 目录，全部使用相对路径引用，不出现本地磁盘绝对路径。",
+  "",
+  "开发时源码放在 `tools/src/`，运行 `node tools/build.js` 把模板、样式和脚本合并成根目录的 `index.html`，改完重新构建即可。",
+  "",
+  "## 二、页面结构",
+  "",
+  "顶部是一整条 Liquid Glass 导航：首页、关于我、作品展示、留言联系、背景音乐、后台管理。点击前四项会平滑滚动到首页对应模块，当前所在模块会自动高亮导航项。",
+  "",
+  "`<main>` 里依次是四个 `<section>`：个人简介、关于我、作品展示、留言联系。作品展示用 Flex 做多行多列卡片，鼠标悬浮时上浮并平滑放大。",
+  "",
+  "## 三、作品卡片：Flex + 悬浮放大",
+  "",
+  "```css",
+  ".works-flex { display: flex; flex-wrap: wrap; justify-content: center; gap: 24px; }",
+  ".works-flex .work-card { flex: 0 1 340px; transition: transform .35s ease, box-shadow .35s ease; }",
+  ".works-flex .work-card:hover { transform: translateY(-6px) scale(1.045); }",
+  "```",
+  "",
+  "每张卡片都有图片、标题、简述和用到的技术标签；点击卡片会进入这篇文章。",
+  "",
+  "## 四、三项 JavaScript 交互",
+  "",
+  "1. **导航高亮**：`mouseover` 时给链接加上 `.nav-hover` 类，`mouseout` 时移除；同时滚动页面会按当前模块同步 `.active` 和导航胶囊的位置。",
+  "2. **返回顶部**：监听 `scroll`，当 `scrollY > 200` 时给右下角按钮加上 `.show`，点击调用 `window.scrollTo({ top: 0, behavior: 'smooth' })`。",
+  "3. **表单验证**：提交时判断姓名、邮箱、留言是否为空以及邮箱格式是否正确，不合格就 `alert` 提示并 `e.preventDefault()` 阻止提交。",
+  "",
+  "## 五、性能上踩过的坑",
+  "",
+  "- 背景视频原来直接放 4K 原片（约 89MB）并自动预载，打开页面会一直抢带宽。后来压到 1080p（约 7.5MB），并改成 `preload=\"none\"`，等开场动画结束或点 Skip 后再加载播放；",
+  "- 头像原图 1259×1259、1.3MB，实际只显示几十像素，压成 256px 的 WebP 后只剩 8KB；登录页的羊羊立绘也从 PNG 换成了 WebP。",
+  "",
+  "GitHub Pages 的缓存时间只有 10 分钟，资源越小，打开越稳定。",
+  "",
+  "## 六、收获",
+  "",
+  "单文件不是“把代码堆在一起”，而是结构清楚之后的结果：模板管结构、样式管外观、脚本管交互，最后由一个构建脚本合并。改起来心里有数，上线也只要推一次 GitHub。"
+];
+
+CONTENT['starfield-intro'] = [
+  "这个开场动画是整站最“重”的一件作品：打开页面，纯黑星空里散落着几千颗粒子，它们按顺序飞向锚点，拼成一个人物线稿，最后淡出露出博客首页。",
+  "",
+  "它完全跑在浏览器里，用 Three.js 和自定义 Shader 实现。",
+  "",
+  "## 一、人物点阵从哪里来",
+  "",
+  "人物轮廓来自一张线稿图。我先用 Python 做了灰度拉伸和阈值提取：把过浅的线条压深、去掉杂点，只保留主要轮廓，再去掉边缘的边框和墨迹，最后得到约 4200 个锚点。",
+  "",
+  "光有点还不够，我又按邻域关系算出了一万多条连线，一起写进 `eye-points.js`。这样粒子汇聚后既有“点”的颗粒感，也有“线”的轮廓感。",
+  "",
+  "## 二、粒子怎么飞过去",
+  "",
+  "粒子用 `THREE.Points` 加自定义 `ShaderMaterial` 绘制，每个顶点带几个属性：",
+  "",
+  "- `aOrder`：决定它什么时候出发、什么时候到达，让汇聚呈现“按笔画生长”的顺序；",
+  "- `aRand`：给每颗粒子一点随机偏移，避免整齐得不自然；",
+  "- `aTint`：按纵向位置在冷白和淡蓝之间取色。",
+  "",
+  "顶点着色器里用统一的 `uProgress` 在起点和锚点之间做插值，并给飞行路径加一点弧度。和逐帧累加位置不同，我用的**确定性时间**：",
+  "",
+  "```js",
+  "var s = (now - S.t0) / 1000;",
+  "var p = ease(clamp((s - delay) / flyTime, 0, 1));",
+  "```",
+  "",
+  "这样刷新率高低不影响节奏，也方便用 `window.__suFreeze` 把动画冻结在某一秒，做截图检查。",
+  "",
+  "## 三、9.4 秒的时间线",
+  "",
+  "整个动画大约 9.4 秒：粒子先飞入并逐渐显形，随后邻域连线渐次亮起，最后整体淡出；淡出结束后移除遮罩，并派发 `startup:done` 事件，告诉页面可以开始加载背景视频了。",
+  "",
+  "跳过只有一个入口：右上角那个很淡的英文 **Skip** 按钮（按 Esc 也可以）。点页面其他任何地方都不会跳过，避免误触。",
+  "",
+  "## 四、黑星空与降级",
+  "",
+  "底色改成 `#010206` 的纯黑，另外叠了两层 Points 当星点：一层细白星、一层少量淡蓝亮星，用正弦函数慢慢呼吸闪烁。粒子尺寸也调大了一些，在暗背景上更壮观。",
+  "",
+  "如果浏览器不支持 WebGL 或加载不到 Three.js，就直接移除遮罩、派发 `startup:done`，不影响后续阅读。",
+  "",
+  "## 五、收获",
+  "",
+  "粒子动画最好看的部分其实不是“多”，而是“有序”。把运动的节奏交给时间曲线，而不是交给随机数，画面会稳很多。"
+];
+
+CONTENT['liquid-glass'] = [
+  "整站最统一的视觉语言，就是这套仿 WWDC25 的 Liquid Glass（液态玻璃）材质。导航栏、卡片、搜索框、播放器、弹层，几乎都复用同一组变量。",
+  "",
+  "一开始我也以为毛玻璃就是一句 `backdrop-filter: blur()`，做出来才发现：那只会得到一块发灰的塑料片。",
+  "",
+  "## 一、玻璃感来自哪几层",
+  "",
+  "真正像玻璃的卡片，需要同时做到：",
+  "",
+  "1. **背景模糊与提饱和**：`backdrop-filter: blur(24px) saturate(180%) contrast(1.05)`，让背后的颜色透出来但不会糊成一团；",
+  "2. **边缘折射**：用 `padding-box` / `border-box` 双背景，在描边处叠一层更亮的渐变，模拟光线穿过玻璃边缘的厚度；",
+  "3. **多层内阴影**：顶部 1px 高光、底部内阴影、外圈柔和投影，缺一项都显得“平”；",
+  "4. **轻微位移折射**：在 `::before` 伪元素上挂 SVG 滤镜，用 `feTurbulence` + `feGaussianBlur` + `feDisplacementMap` 做很轻的扭曲，让玻璃后面的画面有折射感。",
+  "",
+  "## 二、核心写法",
+  "",
+  "```css",
+  ".glass {",
+  "  background: linear-gradient(135deg, rgba(255,255,255,.52), rgba(255,255,255,.18));",
+  "  backdrop-filter: blur(24px) saturate(180%);",
+  "  border: 1px solid rgba(255,255,255,.55);",
+  "  box-shadow: inset 0 1px 1px rgba(255,255,255,.92),",
+  "              inset 0 -1px 0 rgba(255,255,255,.25),",
+  "              0 22px 48px -30px rgba(50,62,120,.55);",
+  "}",
+  "```",
+  "",
+  "SVG 滤镜定义在页面里的隐藏 `<svg>` 中，通过 `filter: url(#lgRefract)` 引用；位移比例很小，只在边缘看得出来。",
+  "",
+  "## 三、可读性比通透更重要",
+  "",
+  "玻璃用过头会翻车。之前「关于我」区域的卡片太透明，文字直接叠在背景线稿上，几乎看不清。后来给内容卡片加了高不透明度的白色衬底，同时保留边缘的玻璃质感，文字立刻清楚了。",
+  "",
+  "我的原则是：**装饰层可以很透，承载文字的区域必须保证对比度**。",
+  "",
+  "## 四、兼容与降级",
+  "",
+  "用 `@supports not (backdrop-filter: blur(1px))` 做降级：不支持背景滤镜的浏览器，自动退回不透明的浅色卡片背景，布局和功能不受影响。",
+  "",
+  "颜色尽量用 `color-mix()` 和 CSS 变量计算，换主题时只改几个自定义属性，不用到处改颜色值。",
+  "",
+  "## 五、收获",
+  "",
+  "材质系统的价值在于一致：同一组模糊、描边、阴影参数复用到全站，页面看起来才像“一套东西”，而不是东拼西凑。"
+];
+
+CONTENT['netease-player'] = [
+  "背景音乐页是这学期做得比较完整的一个小功能：曲库来自网易云音乐，进站不会自动出声，点一下播放键之后，屏幕底部滑出一条仿 QQ 音乐风格的玻璃播放条。",
+  "",
+  "## 一、为什么点一下才播",
+  "",
+  "现代浏览器禁止网页在用户没有交互的情况下自动播放音频，所以我把自动播放关掉了。用户点击播放按钮或底部悬浮按钮，才会真正开始播放。",
+  "",
+  "## 二、曲库与音源",
+  "",
+  "目前歌单有 5 首：海屿你、起风了、云烟成雨、大眠、光年之外（热爱版）。",
+  "",
+  "因为纯静态站没有服务器，也没接需要付费的官方开发者令牌，所以音源走的是网易云公开的外链解析地址：",
+  "",
+  "```text",
+  "https://api.injahow.cn/meting/?server=netease&type=url&id=歌曲ID",
+  "```",
+  "",
+  "封面用同样的 `type=pic` 获取，点每首歌右侧的 ↗ 可以跳回网易云音乐页面。选歌时优先挑非会员歌曲，这样外链才能返回完整音频；如果在线音源加载失败，播放器会自动退回本地 Web Audio 合成的提示音，保证“至少能听到声音”。",
+  "",
+  "## 三、播放条交互",
+  "",
+  "播放器对象 `Player` 负责状态管理和 UI 同步：",
+  "",
+  "- 上一首 / 播放暂停 / 下一首；",
+  "- 进度条显示 `0:00 / 4:56`，可点击或拖动跳转；",
+  "- 音量条平时收起，鼠标移到喇叭图标才展开滑出；",
+  "- 列表按钮展开歌单，点击任意一首切歌；",
+  "- 右侧 × 收起播放条，左下角悬浮按钮随时再打开。",
+  "",
+  "```js",
+  "var pr = audio.play();",
+  "if (pr && pr.catch) pr.catch(function () { self.online = false; });",
+  "```",
+  "",
+  "## 四、后台管理歌单",
+  "",
+  "后台的「背景音乐」模块可以添加歌曲（填写歌曲名、歌手和网易云歌曲 ID）、删除歌曲、上移或下移顺序。改动写入 `localStorage` 的 `kr_tracks_v2`，前台刷新后立即同步。",
+  "",
+  "这样做的好处是不需要改代码就能换歌；限制也很明显：只对当前浏览器生效，第三方解析接口也可能会失效，届时在后台换一个歌曲 ID 即可。",
+  "",
+  "## 五、收获",
+  "",
+  "这个功能让我第一次把 `Audio` 对象、事件回调、进度计算和本地数据管理串成一条完整链路，也踩到了自动播放策略和第三方接口不稳定这两个真实世界的问题。"
+];
+
+CONTENT['kun-pet'] = [
+  "页面右侧那个会走动的小人「坤坤」，是我做的桌面宠物。它不是新画的角色，而是直接用照片切片拼出来的骨骼动画。",
+  "",
+  "## 一、用照片切片拼出骨架",
+  "",
+  "素材是一张透明底的坤坤照片。我把它切成 6 块：身体、头、左右手臂、左右腿，分别用遮罩裁切定位。运行时只改变各块的位移、旋转和缩放，不重绘任何像素。",
+  "",
+  "动画每帧用 `requestAnimationFrame` 推进，每个动作对应一组关键帧；当前姿态向目标姿态做插值，再把结果写到 `--rig-x`、`--rig-rot` 这些 CSS 变量上，由浏览器合成。",
+  "",
+  "## 二、走路与满屏走动",
+  "",
+  "最初想给腿加旋转，但照片切片一旋转，大腿根部就裂开一条缝。后来改成**腿不转**，用身体的上下起伏、左右倾斜和重心转移来表现走路，看起来反而自然。",
+  "",
+  "他会定时在页面里随机走动，目标点会被限制在视口内（顶部给导航栏留出空间）；拖拽之后也会保存位置，窗口大小变化时自动拉回可见区域。",
+  "",
+  "## 三、单击、双击与拖拽",
+  "",
+  "- 单击：跳一段 5 秒多的运球舞，同时播放「哎哟你干嘛」音效；",
+  "- 双击：打开聊天框；",
+  "- 按住拖动：可以把他挪到屏幕任意位置。",
+  "",
+  "单击和双击共用一个 240ms 的计时器区分，避免双击时先触发一次跳舞。",
+  "",
+  "## 四、聊天框会“找他旁边的位置”",
+  "",
+  "聊天框不是钉死在页面角落，而是根据坤坤当前位置自动摆放：优先放在他左边，左边空间不够就翻到右边；窄屏或上方空间不够时改放到头顶或脚下，同时避开顶栏。",
+  "",
+  "聊天默认接 Pollinations 的免密钥接口，断网或接口失败时会退回本地语料和关键词回复，保证还能聊。点击聊天框外部区域会自动收起。",
+  "",
+  "## 五、音效延迟的修复",
+  "",
+  "之前第一次点坤坤，声音常常要过很久才“啪”地蹦出来：因为音频是在第一次点击时才创建 `<audio>`，而 226KB 的 WAV 在慢网络下要下载很久。",
+  "",
+  "修复方法是把音效转成约 15KB 的 Opus WebM，直接以 base64 内嵌进脚本，页面加载后提前预热音频对象。现在点击和声音几乎同时发生，也不依赖网络。",
+  "",
+  "## 六、收获",
+  "",
+  "做交互宠物最有趣的地方是“边界”：既要让它自由走动，又不能让用户找不到它；既要主动卖萌，又不能挡住正文。这些约束想清楚之后，写代码反而快了。"
+];
+
+CONTENT['guestbook-form'] = [
+  "「留言联系」是首页最后一个模块，也是三项必做 JavaScript 交互里负责表单验证的部分。",
+  "",
+  "## 一、表单结构",
+  "",
+  "表单里有三个字段：姓名 `input`、邮箱 `input[type=email]`、留言 `textarea`，外加一个提交按钮和 0/500 的字数统计。表单上加了 `novalidate`，把校验统一交给 JavaScript 处理。",
+  "",
+  "## 二、提交时的校验逻辑",
+  "",
+  "监听 `submit` 事件，先阻止默认提交，再依次检查：",
+  "",
+  "```js",
+  "if (name === '' || mail === '') { e.preventDefault(); alert('姓名和邮箱不能为空！'); return; }",
+  "if (!/^[^\\s@]+@[^\\s@]+\\.[^\\s@]+$/.test(mail)) { e.preventDefault(); alert('邮箱格式不正确，请检查！'); return; }",
+  "if (text === '') { e.preventDefault(); alert('留言内容不能为空！'); return; }",
+  "```",
+  "",
+  "姓名、邮箱、留言三项只要有一项为空，或者邮箱格式不对，都会弹出 `alert` 并把焦点留给用户修改，不会写入数据。",
+  "",
+  "## 三、留言上墙",
+  "",
+  "校验通过后，把留言整理成一条记录：姓名、邮箱、内容、时间、点赞数，保存到 `localStorage`（键名 `kr_messages`），然后立即重新渲染留言列表。刷新页面后留言依然在。",
+  "",
+  "每条留言支持点赞，右侧还带一个小删除按钮；页面右侧的联系卡片显示了联系邮箱，页脚也放了 `mailto:` 链接和 QQ 号。",
+  "",
+  "## 四、局限与改进方向",
+  "",
+  "目前留言只保存在访客自己的浏览器里，别人看不到，也没有真正的后台审核——这是纯静态站的天然限制。如果以后要多人共享留言，需要接一个表单服务或自建后端接口，同时做好防刷和隐私保护。",
+  "",
+  "前端这一层还可以继续加：失焦即时校验、错误信息贴在字段下方、提交中禁用按钮等，体验会更完整。",
+  "",
+  "## 五、收获",
+  "",
+  "表单校验看起来简单，但把「提示要清楚、阻止提交要彻底、成功后有反馈」三件事都做到位，用户才不会疑惑。"
+];
+
 ;
 /* ===== scripts/md.js ===== */
 /* =========================================================
@@ -4508,7 +4818,8 @@ const MD = (function () {
     content: function (slug) {
       const p = this.post(slug);
       if (p && typeof p.content === 'string' && p.content.trim()) return p.content;
-      return CONTENT[slug] || '';
+      const c = CONTENT[slug];
+      return Array.isArray(c) ? c.join('\n') : (c || '');
     },
     moments: function () {
       const saved = readJSON('kr_moments', null);
@@ -4716,6 +5027,17 @@ const MD = (function () {
      个人简介 / 关于我 / 作品展示 / 留言联系 都在 main 中。
      这里只负责首页上的交互：二维码弹层、留言表单校验（alert + 阻止提交）。 */
   function bindHomeStatic() {
+    /* 作品卡整卡可点：进入对应文章详情（#/post/...），键盘 Enter / 空格同样可进入 */
+    $$('.work-card[data-href]').forEach(function (card) {
+      function go() { location.hash = card.dataset.href; }
+      card.addEventListener('click', function (e) {
+        if (e.target.closest('a,button')) return;
+        go();
+      });
+      card.addEventListener('keydown', function (e) {
+        if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); go(); }
+      });
+    });
     $$('.qr-dot').forEach(function (q) {
       q.addEventListener('click', function () {
         if (KR.openQr) KR.openQr(q.dataset.qr, q.dataset.qrname);
@@ -5802,7 +6124,7 @@ const MD = (function () {
   /* ---------------- 登录 ---------------- */
   /* 登录页两侧角色：直接使用官方立绘（圆形裁切），不再手绘 SVG */
   function peekerSVG(tone) {
-    var src = tone === 'mei' ? './images/sheep_mei.png' : './images/sheep_xi.png';
+    var src = tone === 'mei' ? './images/sheep_mei.webp' : './images/sheep_xi.webp';
     return '<img class="peeker-img" src="' + src + '" alt="" draggable="false" />';
   }
 
@@ -5810,7 +6132,7 @@ const MD = (function () {
     return '<section class="view"><div class="wrap">' +
       '<div class="admin-login-wrap">' +
         '<div class="admin-login glass">' +
-          '<div class="brand-mark admin-avatar"><img src="./images/avatar.png" alt="王文亮" /></div>' +
+          '<div class="brand-mark admin-avatar"><img src="./images/avatar.webp" alt="王文亮" /></div>' +
           '<h2>登录管理后台</h2>' +
           '<p>Wenliang\'s Atelier · 管理后台</p>' +
           '<form id="loginForm">' +
@@ -5824,6 +6146,8 @@ const MD = (function () {
               '</div>' +
             '</div>' +
             '<button class="btn btn-primary" type="submit" style="width:100%;margin-top:8px">进入后台</button>' +
+            '<p class="login-hint">演示账号 <code>18853937448</code> · 密码 <code>123456</code></p>' +
+            '<p class="login-err" id="loginErr" role="alert"></p>' +
           '</form>' +
         '</div>' +
       '</div>' +
@@ -5910,7 +6234,7 @@ const MD = (function () {
     return '<section class="view"><div class="wrap">' +
       '<div class="admin-shell">' +
         '<aside class="admin-side glass">' +
-          '<div class="admin-user"><div class="av"><img src="./images/avatar.png" alt="" /></div><div><b>王文亮</b><span>超级管理员</span></div></div>' +
+          '<div class="admin-user"><div class="av"><img src="./images/avatar.webp" alt="" /></div><div><b>王文亮</b><span>超级管理员</span></div></div>' +
           '<nav class="admin-nav">' + nav +
             '<a href="#/" class="logout">' + ICO.ext + '查看前台</a>' +
             '<a href="#/" id="logoutBtn" class="logout">' + ICO.logout + '退出登录</a>' +
@@ -6240,12 +6564,19 @@ const MD = (function () {
         e.preventDefault();
         const u = login.user.value.trim();
         const p = login.pass.value.trim();
+        const errEl = $('#loginErr');
+        const btn = login.querySelector('button[type="submit"]');
         if (u === '18853937448' && p === '123456') {
-          sessionStorage.setItem(AUTH, '1');
+          try { sessionStorage.setItem(AUTH, '1'); }
+          catch (err) { if (errEl) errEl.textContent = '浏览器禁用了本地存储，无法登录后台'; return; }
+          if (errEl) errEl.textContent = '';
+          if (btn) { btn.disabled = true; btn.textContent = '正在进入后台…'; }
           KR.toast('欢迎回来，王文亮');
           KR.render();
         } else {
-          KR.toast('账号或密码不对，试试 18853937448 / 123456');
+          const msg = '账号或密码不对，演示账号 18853937448 / 密码 123456';
+          if (errEl) errEl.textContent = msg;
+          KR.toast(msg);
           login.classList.remove('shake');
           void login.offsetWidth;
           login.classList.add('shake');
@@ -8262,20 +8593,30 @@ const MD = (function () {
     pet.style.setProperty('--rig-ball-sc', p.ball.sc.toFixed(3));
   }
 
-  /* ---------- 音效：只有点击坤坤时才说话 ---------- */
+  /* ---------- 音效：只有点击坤坤时才说话 ----------
+     音频直接内嵌为 base64（Opus/WebM，约 15KB），不依赖网络，点击立即发声 */
+  var VOICE_SRC = 'data:audio/webm;base64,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';
   var voiceAudio = null;
+  function ensureVoice() {
+    if (voiceAudio) return voiceAudio;
+    try {
+      voiceAudio = new Audio(VOICE_SRC);
+      voiceAudio.preload = 'auto';
+      voiceAudio.load();
+    } catch (e) { voiceAudio = null; }
+    return voiceAudio;
+  }
   function playVoice() {
     try {
-      if (!voiceAudio) {
-        voiceAudio = new Audio('./images/media/aiyo.wav');
-        voiceAudio.preload = 'auto';
-      }
-      voiceAudio.currentTime = 0;
-      voiceAudio.volume = 1;
-      var pr = voiceAudio.play();
+      var a = ensureVoice();
+      if (!a) return;
+      a.currentTime = 0;
+      a.volume = 1;
+      var pr = a.play();
       if (pr && pr.catch) pr.catch(function () {});
     } catch (e) {}
   }
+  setTimeout(ensureVoice, 1200);
 
   function tick(now) {
     if (!state.enabled) return;

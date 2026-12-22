@@ -152,7 +152,8 @@
     content: function (slug) {
       const p = this.post(slug);
       if (p && typeof p.content === 'string' && p.content.trim()) return p.content;
-      return CONTENT[slug] || '';
+      const c = CONTENT[slug];
+      return Array.isArray(c) ? c.join('\n') : (c || '');
     },
     moments: function () {
       const saved = readJSON('kr_moments', null);
@@ -360,6 +361,17 @@
      个人简介 / 关于我 / 作品展示 / 留言联系 都在 main 中。
      这里只负责首页上的交互：二维码弹层、留言表单校验（alert + 阻止提交）。 */
   function bindHomeStatic() {
+    /* 作品卡整卡可点：进入对应文章详情（#/post/...），键盘 Enter / 空格同样可进入 */
+    $$('.work-card[data-href]').forEach(function (card) {
+      function go() { location.hash = card.dataset.href; }
+      card.addEventListener('click', function (e) {
+        if (e.target.closest('a,button')) return;
+        go();
+      });
+      card.addEventListener('keydown', function (e) {
+        if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); go(); }
+      });
+    });
     $$('.qr-dot').forEach(function (q) {
       q.addEventListener('click', function () {
         if (KR.openQr) KR.openQr(q.dataset.qr, q.dataset.qrname);
