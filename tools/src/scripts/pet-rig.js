@@ -163,7 +163,7 @@
       var a = ensureVoice();
       if (!a) return;
       a.currentTime = 0;
-      a.volume = 1;
+      a.volume = 0.5;
       var pr = a.play();
       if (pr && pr.catch) pr.catch(function () {});
     } catch (e) {}

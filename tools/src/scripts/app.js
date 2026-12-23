@@ -361,6 +361,33 @@
      个人简介 / 关于我 / 作品展示 / 留言联系 都在 main 中。
      这里只负责首页上的交互：二维码弹层、留言表单校验（alert + 阻止提交）。 */
   function bindHomeStatic() {
+    /* 每日一言便签：当天按日期取一句，点击切换下一句并记住当天选择 */
+    const QUOTES = [
+      ['把喜欢的东西一点点做到位。', '— 王文亮'],
+      ['先让它在浏览器里跑起来，再慢慢把它做漂亮。', '— 前端手记'],
+      ['模型的第一条线决定比例，页面的第一屏决定心情。', '— 建模与排版'],
+      ['慢一点没关系，别停在「差不多」。', '— 给自己'],
+      ['把复杂留给自己，把顺手留给访客。', '— Wenliang\'s Atelier'],
+      ['春雷响过就该下田，想到就动手。', '— 惊蛰 · 春醒图'],
+      ['一层一层把界面擦亮，直到光落在对的地方。', '— 写代码时']
+    ];
+    const note = $('#dailyNote');
+    if (note) {
+      const day = Math.floor(Date.now() / 86400000);
+      let saved = null;
+      try { saved = JSON.parse(localStorage.getItem('kr_daily_note') || 'null'); } catch (e) {}
+      let idx = (saved && saved.day === day) ? saved.idx : (day % QUOTES.length);
+      const paint = function () {
+        $('#dailyNoteText').textContent = QUOTES[idx][0];
+        $('#dailyNoteFrom').textContent = QUOTES[idx][1];
+      };
+      paint();
+      note.addEventListener('click', function () {
+        idx = (idx + 1) % QUOTES.length;
+        try { localStorage.setItem('kr_daily_note', JSON.stringify({ day: day, idx: idx })); } catch (e) {}
+        paint();
+      });
+    }
     /* 作品卡整卡可点：进入对应文章详情（#/post/...），键盘 Enter / 空格同样可进入 */
     $$('.work-card[data-href]').forEach(function (card) {
       function go() { location.hash = card.dataset.href; }
@@ -617,7 +644,7 @@
     const cCount = comments.reduce(function (n, c) { return n + 1 + (c.children ? c.children.length : 0); }, 0);
 
     return '<section class="view"><div class="wrap">' +
-      '<a class="back-link" href="#/" data-link>' + I.back + ' 返回首页</a>' +
+      '<a class="back-link" href="#/" data-link data-scroll="works">' + I.back + ' 返回作品集</a>' +
       '<div class="article-layout">' +
         '<div>' +
           '<article class="article glass">' +
@@ -633,7 +660,7 @@
               (p.image ? '<figure class="article-cover"><img src="' + esc(p.image) + '" alt="' + esc(p.title) + '" /><figcaption>' + esc(p.category) + ' · ' + esc((p.tags || [])[0] || '作品记录') + '</figcaption></figure>' : '') +
               '<div class="author-row">' +
                 '<div class="av"><img src="' + esc(SITE.avatar) + '" alt="" /></div>' +
-                '<div><b>' + esc(SITE.author) + '</b><span>' + esc(SITE.tagline) + ' · 写于 ' + esc(p.date) + '</span></div>' +
+                '<div><b>' + esc(Store.settings().author) + '</b><span>' + esc(SITE.tagline) + ' · 写于 ' + esc(p.date) + '</span></div>' +
               '</div>' +
             '</header>' +
             '<div class="prose" id="prose">' + html + '</div>' +
@@ -687,6 +714,11 @@
   }
 
   function bindPost(slug) {
+    const back = $('.back-link[data-scroll]');
+    if (back) back.addEventListener('click', function (e) {
+      e.preventDefault();
+      if (KR.goSection) KR.goSection(back.dataset.scroll);
+    });
     const prose = $('#prose');
     if (!prose) return;
 
@@ -1369,6 +1401,17 @@
     return 'home';
   }
 
+  /* 后台保存的站点设置写到 localStorage，每次渲染（含刷新）同步到前台 */
+  function applySiteSettings() {
+    const s = Store.settings();
+    const map = { siteName: s.siteName, author: s.author, bio: s.bio };
+    $$('[data-set]').forEach(function (el) {
+      const v = map[el.dataset.set];
+      if (v) el.textContent = v;
+    });
+    document.title = s.siteName + ' · 王文亮的个人博客';
+  }
+
   function render() {
     cleanup.forEach(function (fn) { try { fn(); } catch (e) {} });
     cleanup = [];
@@ -1395,6 +1438,7 @@
     if (key !== 'admin') { try { sessionStorage.removeItem('kr_admin_authed'); } catch (e) {} }
 
     app.innerHTML = html;
+    applySiteSettings();
     app.classList.remove('view');
     void app.offsetWidth;
     document.body.dataset.view = key;

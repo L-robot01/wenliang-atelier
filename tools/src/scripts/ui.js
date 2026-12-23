@@ -745,10 +745,12 @@
         p.classList.add('open');
         $('#playerFab').classList.remove('show');
         localStorage.setItem('kr_player', '1');
+        if (this.armAutoHide) this.armAutoHide();
       } else {
         p.classList.remove('open');
         $('#playerFab').classList.add('show');
         localStorage.setItem('kr_player', '0');
+        if (this.clearAutoHide) this.clearAutoHide();
       }
     }
   };
@@ -759,6 +761,11 @@
       if (!raw) return;
       const list = JSON.parse(raw);
       if (Array.isArray(list) && list.length) {
+        const coverById = {};
+        TRACKS.forEach(function (t) { coverById[t.id] = t.art; });
+        list.forEach(function (t) {
+          if (coverById[t.id] && (!t.art || /^https?:/.test(t.art))) t.art = coverById[t.id];
+        });
         TRACKS.length = 0;
         list.forEach(function (t) { TRACKS.push(t); });
         if (typeof Player !== 'undefined') Player.index = 0;
@@ -773,7 +780,7 @@
       listHost.innerHTML = TRACKS.map(function (t, i) {
         return '<div class="track" data-track="' + i + '">' +
           '<span class="no">' + (i + 1) + '</span>' +
-          '<div class="t-cover"><img src="' + qqCover(t) + '" alt="" loading="lazy" referrerpolicy="no-referrer" /></div>' +
+          '<div class="t-cover"><img src="' + qqCover(t) + '" alt="" referrerpolicy="no-referrer" /></div>' +
           '<div class="t-meta"><b>' + MD.esc(t.title) + '</b><span>' + MD.esc(t.artist) + '</span></div>' +
           '<span class="t-dur">' + KR.fmtDur(t.dur) + '</span></div>';
       }).join('');
@@ -789,11 +796,27 @@
       listHost.innerHTML = TRACKS.map(function (t, i) {
         return '<div class="track" data-track="' + i + '">' +
           '<span class="no">' + (i + 1) + '</span>' +
-          '<div class="t-cover"><img src="' + qqCover(t) + '" alt="" loading="lazy" referrerpolicy="no-referrer" /></div>' +
+          '<div class="t-cover"><img src="' + qqCover(t) + '" alt="" referrerpolicy="no-referrer" /></div>' +
           '<div class="t-meta"><b>' + MD.esc(t.title) + '</b><span>' + MD.esc(t.artist) + '</span></div>' +
           '<span class="t-dur">' + KR.fmtDur(t.dur) + '</span></div>';
       }).join('');
     }
+
+    /* 播放时 10 秒无操作自动下拉收起，右下角音乐键点一下可重新展开 */
+    let hideTimer = null;
+    Player.clearAutoHide = function () { if (hideTimer) { clearTimeout(hideTimer); hideTimer = null; } };
+    Player.armAutoHide = function () {
+      Player.clearAutoHide();
+      hideTimer = setTimeout(function () {
+        const panel = $('#player');
+        if (Player.playing && panel.classList.contains('open') && !panel.matches(':hover')) {
+          Player.openPanel(false);
+        }
+      }, 10000);
+    };
+    ['pointerdown', 'mousemove', 'wheel', 'touchstart'].forEach(function (ev) {
+      $('#player').addEventListener(ev, Player.armAutoHide, { passive: true });
+    });
 
     $('#pcPlay').addEventListener('click', function () { Player.toggle(); });
     $('#pcNext').addEventListener('click', function () { Player.next(); });
@@ -804,7 +827,7 @@
     $('#pcClose').addEventListener('click', function () { Player.openPanel(false); });
     /* 右下角音乐键：正在播放时点它就是暂停；没在播放时展开播放器并开始播放 */
     $('#playerFab').addEventListener('click', function () {
-      if (Player.playing) { Player.pause(); toast('已暂停音乐'); return; }
+      if (Player.playing) { Player.openPanel(true); return; }
       Player.openPanel(true);
       Player.play();
     });

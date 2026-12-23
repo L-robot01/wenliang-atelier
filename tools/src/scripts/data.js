@@ -908,11 +908,11 @@ const QQ_MUSIC = {
 
 /* 默认歌单：5 首（均实测可完整播放，后台可增删/上下移动） */
 const TRACKS = [
-  {"id":"1973665667","title":"海屿你","artist":"马也_Crabbit","dur":296,"preview":"https://api.injahow.cn/meting/?server=netease&type=url&id=1973665667","art":"https://p1.music.126.net/Enhy6dPn4gpyqrKhVEQvgA==/109951170483249998.jpg","view":"https://music.163.com/#/song?id=1973665667"},
-  {"id":"1330348068","title":"起风了","artist":"买辣椒也用券","dur":326,"preview":"https://api.injahow.cn/meting/?server=netease&type=url&id=1330348068","art":"https://p3.music.126.net/JepSQXobNAmGBy_8C6G1Sw==/1330348068.jpg","view":"https://music.163.com/#/song?id=1330348068"},
-  {"id":"1843021092","title":"云烟成雨","artist":"房东的猫","dur":213,"preview":"https://api.injahow.cn/meting/?server=netease&type=url&id=1843021092","art":"https://p3.music.126.net/-44xxwWnDdD2rhApi--B2w==/1843021092.jpg","view":"https://music.163.com/#/song?id=1843021092"},
-  {"id":"2113719972","title":"大眠","artist":"王心凌","dur":249,"preview":"https://api.injahow.cn/meting/?server=netease&type=url&id=2113719972","art":"https://p3.music.126.net/g6Cr2zaW_PdVkPSKOhwAQg==/2113719972.jpg","view":"https://music.163.com/#/song?id=2113719972"},
-  {"id":"1332424898","title":"光年之外 (热爱版)","artist":"G.E.M.邓紫棋 / 艾热","dur":217,"preview":"https://api.injahow.cn/meting/?server=netease&type=url&id=1332424898","art":"https://p3.music.126.net/LZfXHf5YPNUFSg_c5DUzHw==/1332424898.jpg","view":"https://music.163.com/#/song?id=1332424898"}
+  {"id":"1973665667","title":"海屿你","artist":"马也_Crabbit","dur":296,"preview":"https://api.injahow.cn/meting/?server=netease&type=url&id=1973665667","art":"./images/music/track1.webp","view":"https://music.163.com/#/song?id=1973665667"},
+  {"id":"1330348068","title":"起风了","artist":"买辣椒也用券","dur":326,"preview":"https://api.injahow.cn/meting/?server=netease&type=url&id=1330348068","art":"./images/music/track2.webp","view":"https://music.163.com/#/song?id=1330348068"},
+  {"id":"1843021092","title":"云烟成雨","artist":"房东的猫","dur":213,"preview":"https://api.injahow.cn/meting/?server=netease&type=url&id=1843021092","art":"./images/music/track3.webp","view":"https://music.163.com/#/song?id=1843021092"},
+  {"id":"2113719972","title":"大眠","artist":"王心凌","dur":249,"preview":"https://api.injahow.cn/meting/?server=netease&type=url&id=2113719972","art":"./images/music/track4.webp","view":"https://music.163.com/#/song?id=2113719972"},
+  {"id":"1332424898","title":"光年之外 (热爱版)","artist":"G.E.M.邓紫棋 / 艾热","dur":217,"preview":"https://api.injahow.cn/meting/?server=netease&type=url&id=1332424898","art":"./images/music/track5.webp","view":"https://music.163.com/#/song?id=1332424898"}
 ];
 
 /* 网易云专辑封面地址 */

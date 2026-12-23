@@ -32,7 +32,7 @@
           '<h2>登录管理后台</h2>' +
           '<p>Wenliang\'s Atelier · 管理后台</p>' +
           '<form id="loginForm">' +
-            '<div class="field"><label>账号</label><input name="user" placeholder="请输入手机号" autocomplete="username" /></div>' +
+            '<div class="field"><label>账号</label><input name="user" placeholder="请输入账号" autocomplete="username" /></div>' +
             '<div class="field field-pass"><label>密码</label>' +
               '<div class="pass-wrap" id="passWrap">' +
                 '<span class="peeker peeker-l" aria-hidden="true">' + peekerSVG('xi') + '</span>' +
@@ -42,7 +42,7 @@
               '</div>' +
             '</div>' +
             '<button class="btn btn-primary" type="submit" style="width:100%;margin-top:8px">进入后台</button>' +
-            '<p class="login-hint">演示账号 <code>18853937448</code> · 密码 <code>123456</code></p>' +
+            '<p class="login-hint">演示账号 <code>qaz123</code> · 密码 <code>123456</code></p>' +
             '<p class="login-err" id="loginErr" role="alert"></p>' +
           '</form>' +
         '</div>' +
@@ -462,7 +462,7 @@
         const p = login.pass.value.trim();
         const errEl = $('#loginErr');
         const btn = login.querySelector('button[type="submit"]');
-        if (u === '18853937448' && p === '123456') {
+        if (u === 'qaz123' && p === '123456') {
           try { sessionStorage.setItem(AUTH, '1'); }
           catch (err) { if (errEl) errEl.textContent = '浏览器禁用了本地存储，无法登录后台'; return; }
           if (errEl) errEl.textContent = '';
@@ -470,7 +470,7 @@
           KR.toast('欢迎回来，王文亮');
           KR.render();
         } else {
-          const msg = '账号或密码不对，演示账号 18853937448 / 密码 123456';
+          const msg = '账号或密码不对，演示账号 qaz123 / 密码 123456';
           if (errEl) errEl.textContent = msg;
           KR.toast(msg);
           login.classList.remove('shake');
