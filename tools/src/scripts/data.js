@@ -33,7 +33,7 @@ const PALETTES = {
 
 /* ---------- 文章 ---------- */
 /* ---------- 作品集：把我做过的东西做成文章 ---------- */
-const POSTS_VER = 'works-2026-12b';
+const POSTS_VER = 'works-2026-12c';
 const POSTS = [
   {
     "slug": "atelier-blog",
@@ -145,24 +145,6 @@ const POSTS = [
     "image": "./images/covers/sc-pet.png",
     "seed": 105,
     "featured": true
-  },
-  {
-    "slug": "guestbook-form",
-    "title": "留言板与表单非空验证",
-    "excerpt": "姓名、邮箱、留言三项必填；提交时用 JavaScript 判断空值与邮箱格式，不合格 alert 提示并阻止提交，通过后保存在本地并即时上墙。",
-    "category": "前端",
-    "tags": [
-      "表单",
-      "JavaScript",
-      "交互",
-      "本地存储"
-    ],
-    "date": "2026-12-12",
-    "views": 990,
-    "likes": 54,
-    "cover": "sunset",
-    "image": "./images/covers/sc-form.png",
-    "seed": 106
   }
 ];
 

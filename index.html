@@ -2740,8 +2740,8 @@ body.startup-on { overflow: hidden; }
           <button class="daily-note" id="dailyNote" type="button" title="点击换一句">
             <span class="dn-tape"></span>
             <span class="dn-label">每日一言 · 点击更换</span>
-            <span class="dn-text" id="dailyNoteText">把喜欢的东西一点点做到位。</span>
-            <span class="dn-author" id="dailyNoteFrom">— 王文亮</span>
+            <span class="dn-text" id="dailyNoteText">业精于勤，荒于嬉；行成于思，毁于随。</span>
+            <span class="dn-author" id="dailyNoteFrom">— 韩愈《进学解》</span>
           </button>
         </div>
       </div>
@@ -2786,7 +2786,7 @@ body.startup-on { overflow: hidden; }
           <span class="eyebrow"><i class="dot"></i>Works</span>
           <h2 class="section-title">作品展示</h2>
         </div>
-        <span class="sec-sub">七个亲手做过的课程作业与网页小作品</span>
+        <span class="sec-sub">六个亲手做过的课程作业与网页小作品</span>
       </div>
       <div class="works-flex">
         <article class="card work-card" data-href="#/post/atelier-blog" role="link" tabindex="0">
@@ -2858,18 +2858,6 @@ body.startup-on { overflow: hidden; }
             <h3>桌面宠物「坤坤」与聊天助手</h3>
             <p>照片切片做骨骼动画，单击跳篮球舞、双击弹出聊天框跟着他走位；拖拽放置、越界自动回弹，还有本地语料兜底。</p>
             <div class="work-tech"><i>CSS Sprite</i><i>requestAnimationFrame</i><i>对话交互</i></div>
-            <span class="work-more">查看作品详情 →</span>
-          </div>
-        </article>
-        <article class="card work-card" data-href="#/post/guestbook-form" role="link" tabindex="0">
-          <div class="card-cover">
-            <div class="cov"><img class="work-img" src="./images/covers/sc-form.png" alt="留言板与表单验证" loading="lazy" /></div>
-            <div class="tagline"><span>Form</span><span>JS 校验</span></div>
-          </div>
-          <div class="card-body">
-            <h3>留言板与表单非空验证</h3>
-            <p>姓名、邮箱、留言三项必填；提交时用 JavaScript 判断空值与邮箱格式，不合格 alert 提示并阻止提交，通过后本地保存并即时上墙。</p>
-            <div class="work-tech"><i>form</i><i>alert 校验</i><i>本地存储</i></div>
             <span class="work-more">查看作品详情 →</span>
           </div>
         </article>
@@ -3073,7 +3061,7 @@ const PALETTES = {
 
 /* ---------- 文章 ---------- */
 /* ---------- 作品集：把我做过的东西做成文章 ---------- */
-const POSTS_VER = 'works-2026-12b';
+const POSTS_VER = 'works-2026-12c';
 const POSTS = [
   {
     "slug": "atelier-blog",
@@ -3185,24 +3173,6 @@ const POSTS = [
     "image": "./images/covers/sc-pet.png",
     "seed": 105,
     "featured": true
-  },
-  {
-    "slug": "guestbook-form",
-    "title": "留言板与表单非空验证",
-    "excerpt": "姓名、邮箱、留言三项必填；提交时用 JavaScript 判断空值与邮箱格式，不合格 alert 提示并阻止提交，通过后保存在本地并即时上墙。",
-    "category": "前端",
-    "tags": [
-      "表单",
-      "JavaScript",
-      "交互",
-      "本地存储"
-    ],
-    "date": "2026-12-12",
-    "views": 990,
-    "likes": 54,
-    "cover": "sunset",
-    "image": "./images/covers/sc-form.png",
-    "seed": 106
   }
 ];
 
@@ -5220,13 +5190,15 @@ const MD = (function () {
   function bindHomeStatic() {
     /* 每日一言便签：当天按日期取一句，点击切换下一句并记住当天选择 */
     const QUOTES = [
-      ['把喜欢的东西一点点做到位。', '— 王文亮'],
-      ['先让它在浏览器里跑起来，再慢慢把它做漂亮。', '— 前端手记'],
-      ['模型的第一条线决定比例，页面的第一屏决定心情。', '— 建模与排版'],
-      ['慢一点没关系，别停在「差不多」。', '— 给自己'],
-      ['把复杂留给自己，把顺手留给访客。', '— Wenliang\'s Atelier'],
-      ['春雷响过就该下田，想到就动手。', '— 惊蛰 · 春醒图'],
-      ['一层一层把界面擦亮，直到光落在对的地方。', '— 写代码时']
+      ['业精于勤，荒于嬉；行成于思，毁于随。', '— 韩愈《进学解》'],
+      ['不积跬步，无以至千里；不积小流，无以成江海。', '— 荀子《劝学》'],
+      ['路漫漫其修远兮，吾将上下而求索。', '— 屈原《离骚》'],
+      ['纸上得来终觉浅，绝知此事要躬行。', '— 陆游《冬夜读书示子聿》'],
+      ['天行健，君子以自强不息。', '—《周易》'],
+      ['知之为知之，不知为不知，是知也。', '—《论语·为政》'],
+      ['凡是过往，皆为序章。', '— 莎士比亚《暴风雨》'],
+      ['世界上只有一种真正的英雄主义，那就是在认清生活的真相后依然热爱生活。', '— 罗曼·罗兰《米开朗基罗传》'],
+      ['我们都在阴沟里，但仍有人仰望星空。', '— 奥斯卡·王尔德']
     ];
     const note = $('#dailyNote');
     if (note) {
