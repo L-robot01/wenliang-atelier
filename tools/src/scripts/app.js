@@ -659,7 +659,7 @@
               '</div>' +
               '<h1>' + esc(p.title) + '</h1>' +
               '<p class="lede">' + esc(p.excerpt) + '</p>' +
-              (p.image ? '<figure class="article-cover"><img src="' + esc(p.image) + '" alt="' + esc(p.title) + '" /><figcaption>' + esc(p.category) + ' · ' + esc((p.tags || [])[0] || '作品记录') + '</figcaption></figure>' : '') +
+              (p.image ? '<figure class="article-cover" data-lb data-group="post-' + esc(slug) + '" data-cap="' + esc(p.title) + '" style="cursor:zoom-in"><img src="' + esc(p.image) + '" alt="' + esc(p.title) + '" /><figcaption>' + esc(p.category) + ' · ' + esc((p.tags || [])[0] || '作品记录') + '</figcaption></figure>' : '') +
               '<div class="author-row">' +
                 '<div class="av"><img src="' + esc(SITE.avatar) + '" alt="" /></div>' +
                 '<div><b>' + esc(Store.settings().author) + '</b><span>' + esc(SITE.tagline) + ' · 写于 ' + esc(p.date) + '</span></div>' +
@@ -766,9 +766,14 @@
       btn.addEventListener('click', function () {
         const code = btn.parentElement.querySelector('code');
         const text = code ? code.innerText : '';
-        if (navigator.clipboard) navigator.clipboard.writeText(text);
-        btn.textContent = '已复制';
-        setTimeout(function () { btn.textContent = '复制'; }, 1600);
+        if (navigator.clipboard && navigator.clipboard.writeText) {
+          navigator.clipboard.writeText(text).then(function () {
+            btn.textContent = '已复制';
+            setTimeout(function () { btn.textContent = '复制'; }, 1600);
+          }, function () { KR.toast('复制失败，请手动选中复制'); });
+        } else {
+          KR.toast('复制失败，请手动选中复制');
+        }
       });
     });
 
@@ -785,8 +790,11 @@
     if (top) top.addEventListener('click', function () { window.scrollTo({ top: 0, behavior: 'smooth' }); });
     const cl = $('#copyLink');
     if (cl) cl.addEventListener('click', function () {
-      if (navigator.clipboard) navigator.clipboard.writeText(location.href);
-      KR.toast('链接已复制');
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(location.href).then(function () { KR.toast('链接已复制'); }, function () { KR.toast('复制失败，请手动复制地址栏链接'); });
+      } else {
+        KR.toast('复制失败，请手动复制地址栏链接');
+      }
     });
 
     /* 评论 */
@@ -1414,6 +1422,14 @@
     document.title = s.siteName + ' · 王文亮的个人博客';
   }
 
+  function view404() {
+    return '<section class="view"><div class="wrap"><div class="glass" style="padding:72px 28px;text-align:center">' +
+      '<div class="eyebrow"><i class="dot"></i>404 · Not Found</div>' +
+      '<h1 style="font-size:clamp(48px,8vw,88px);line-height:1.1;margin:16px 0 10px">404</h1>' +
+      '<p style="color:var(--ink-3);margin:0 0 28px">这条路径没有对应的页面，它可能已经下线或地址有误。</p>' +
+      '<a class="btn btn-primary" href="#/" data-link>回到首页</a></div></div></section>';
+  }
+
   function render() {
     cleanup.forEach(function (fn) { try { fn(); } catch (e) {} });
     cleanup = [];
@@ -1421,6 +1437,7 @@
     const key = seg[0] || 'home';
     let html = '';
     let after = null;
+    let is404 = false;
 
     switch (key) {
       case 'home': html = HOME_HTML; after = bindHomeStatic; break;
@@ -1430,10 +1447,10 @@
         html = window.renderAdmin ? window.renderAdmin() : '<div class="wrap"><div class="glass" style="padding:40px">管理后台加载中…</div></div>';
         after = window.bindAdmin || null;
         break;
+      case '404':
       default:
-        html = '<section class="view"><div class="wrap"><div class="glass" style="padding:60px;text-align:center">' +
-          '<h2>404</h2><p style="color:var(--ink-3)">这条路径没有对应的页面。</p>' +
-          '<a class="btn btn-primary" href="#/" data-link>回到首页</a></div></div></section>';
+        html = view404();
+        is404 = true;
     }
 
     /* 离开后台即自动锁定：返回前台后再次进入需要重新登录 */
@@ -1441,9 +1458,10 @@
 
     app.innerHTML = html;
     applySiteSettings();
+    if (is404) document.title = '404 · ' + document.title;
     app.classList.remove('view');
     void app.offsetWidth;
-    document.body.dataset.view = key;
+    document.body.dataset.view = is404 ? '404' : key;
     window.scrollTo(0, 0);
 
     /* 导航高亮 */

@@ -5486,7 +5486,7 @@ const MD = (function () {
               '</div>' +
               '<h1>' + esc(p.title) + '</h1>' +
               '<p class="lede">' + esc(p.excerpt) + '</p>' +
-              (p.image ? '<figure class="article-cover"><img src="' + esc(p.image) + '" alt="' + esc(p.title) + '" /><figcaption>' + esc(p.category) + ' · ' + esc((p.tags || [])[0] || '作品记录') + '</figcaption></figure>' : '') +
+              (p.image ? '<figure class="article-cover" data-lb data-group="post-' + esc(slug) + '" data-cap="' + esc(p.title) + '" style="cursor:zoom-in"><img src="' + esc(p.image) + '" alt="' + esc(p.title) + '" /><figcaption>' + esc(p.category) + ' · ' + esc((p.tags || [])[0] || '作品记录') + '</figcaption></figure>' : '') +
               '<div class="author-row">' +
                 '<div class="av"><img src="' + esc(SITE.avatar) + '" alt="" /></div>' +
                 '<div><b>' + esc(Store.settings().author) + '</b><span>' + esc(SITE.tagline) + ' · 写于 ' + esc(p.date) + '</span></div>' +
@@ -5593,9 +5593,14 @@ const MD = (function () {
       btn.addEventListener('click', function () {
         const code = btn.parentElement.querySelector('code');
         const text = code ? code.innerText : '';
-        if (navigator.clipboard) navigator.clipboard.writeText(text);
-        btn.textContent = '已复制';
-        setTimeout(function () { btn.textContent = '复制'; }, 1600);
+        if (navigator.clipboard && navigator.clipboard.writeText) {
+          navigator.clipboard.writeText(text).then(function () {
+            btn.textContent = '已复制';
+            setTimeout(function () { btn.textContent = '复制'; }, 1600);
+          }, function () { KR.toast('复制失败，请手动选中复制'); });
+        } else {
+          KR.toast('复制失败，请手动选中复制');
+        }
       });
     });
 
@@ -5612,8 +5617,11 @@ const MD = (function () {
     if (top) top.addEventListener('click', function () { window.scrollTo({ top: 0, behavior: 'smooth' }); });
     const cl = $('#copyLink');
     if (cl) cl.addEventListener('click', function () {
-      if (navigator.clipboard) navigator.clipboard.writeText(location.href);
-      KR.toast('链接已复制');
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(location.href).then(function () { KR.toast('链接已复制'); }, function () { KR.toast('复制失败，请手动复制地址栏链接'); });
+      } else {
+        KR.toast('复制失败，请手动复制地址栏链接');
+      }
     });
 
     /* 评论 */
@@ -6241,6 +6249,14 @@ const MD = (function () {
     document.title = s.siteName + ' · 王文亮的个人博客';
   }
 
+  function view404() {
+    return '<section class="view"><div class="wrap"><div class="glass" style="padding:72px 28px;text-align:center">' +
+      '<div class="eyebrow"><i class="dot"></i>404 · Not Found</div>' +
+      '<h1 style="font-size:clamp(48px,8vw,88px);line-height:1.1;margin:16px 0 10px">404</h1>' +
+      '<p style="color:var(--ink-3);margin:0 0 28px">这条路径没有对应的页面，它可能已经下线或地址有误。</p>' +
+      '<a class="btn btn-primary" href="#/" data-link>回到首页</a></div></div></section>';
+  }
+
   function render() {
     cleanup.forEach(function (fn) { try { fn(); } catch (e) {} });
     cleanup = [];
@@ -6248,6 +6264,7 @@ const MD = (function () {
     const key = seg[0] || 'home';
     let html = '';
     let after = null;
+    let is404 = false;
 
     switch (key) {
       case 'home': html = HOME_HTML; after = bindHomeStatic; break;
@@ -6257,10 +6274,10 @@ const MD = (function () {
         html = window.renderAdmin ? window.renderAdmin() : '<div class="wrap"><div class="glass" style="padding:40px">管理后台加载中…</div></div>';
         after = window.bindAdmin || null;
         break;
+      case '404':
       default:
-        html = '<section class="view"><div class="wrap"><div class="glass" style="padding:60px;text-align:center">' +
-          '<h2>404</h2><p style="color:var(--ink-3)">这条路径没有对应的页面。</p>' +
-          '<a class="btn btn-primary" href="#/" data-link>回到首页</a></div></div></section>';
+        html = view404();
+        is404 = true;
     }
 
     /* 离开后台即自动锁定：返回前台后再次进入需要重新登录 */
@@ -6268,9 +6285,10 @@ const MD = (function () {
 
     app.innerHTML = html;
     applySiteSettings();
+    if (is404) document.title = '404 · ' + document.title;
     app.classList.remove('view');
     void app.offsetWidth;
-    document.body.dataset.view = key;
+    document.body.dataset.view = is404 ? '404' : key;
     window.scrollTo(0, 0);
 
     /* 导航高亮 */
@@ -6591,7 +6609,7 @@ const MD = (function () {
             '<div class="album-stage" style="height:150px;display:grid;place-items:center;color:#fff;font-size:34px;font-weight:900;opacity:.9">' + a.photos.length + '</div>' +
           '</div>' +
           '<div class="album-info"><div><h3>' + esc(a.name) + '</h3><p>' + esc(a.desc) + '</p></div>' +
-          '<a class="chip accent" href="#/album/' + esc(a.id) + '">查看</a></div>' +
+          '<a class="chip accent" href="#/404">查看</a></div>' +
         '</div>';
       }).join('') +
     '</div>' +
@@ -7165,10 +7183,10 @@ const MD = (function () {
       return { type: '文章', title: p.title, desc: p.excerpt, href: '#/post/' + p.slug, key: (p.title + p.excerpt + (p.tags || []).join('')).toLowerCase() };
     });
     const moments = KR.Store.moments().map(function (m) {
-      return { type: '说说', title: m.text.replace(/\n/g, ' ').slice(0, 42), desc: m.date, href: '#/moments', key: m.text.toLowerCase() };
+      return { type: '说说', title: m.text.replace(/\n/g, ' ').slice(0, 42), desc: m.date, href: '#/404', key: m.text.toLowerCase() };
     });
     const photos = ALBUMS.map(function (a) {
-      return { type: '相册', title: a.name, desc: a.desc, href: '#/album/' + a.id, key: (a.name + a.desc).toLowerCase() };
+      return { type: '相册', title: a.name, desc: a.desc, href: '#/404', key: (a.name + a.desc).toLowerCase() };
     });
     return posts.concat(moments, photos);
   }
@@ -7525,6 +7543,7 @@ const MD = (function () {
       const wasOnline = this.online;
       this.index = (i + TRACKS.length) % TRACKS.length;
       this.elapsed = 0;
+      this.startedAt = performance.now() / 1000;
       this.duration = TRACKS[this.index].dur;
       this.stopOnline();
       this.stopAudio();
@@ -7534,7 +7553,7 @@ const MD = (function () {
           this.tryOnline(TRACKS[this.index]).then(function (ok) {
             if (ok && self.playing) {
               self.duration = isFinite(self.audio.duration) && self.audio.duration > 0 ? self.audio.duration : TRACKS[self.index].dur;
-              self.startedAt = performance.now() / 1000 - self.elapsed;
+              self.startedAt = performance.now() / 1000 - (isFinite(self.audio.currentTime) ? self.audio.currentTime : 0);
             } else if (self.playing) {
               self.online = false; self.ensure();
               if (self.ctx && self.ctx.state === 'suspended') self.ctx.resume();
@@ -8370,8 +8389,8 @@ const MD = (function () {
     if (/温度|多热|烫|散热|风扇/.test(q)) { ctx.lastTopic = '电脑温度'; return runIntent('temp', false); }
     if (/作品|项目|你做过|你的站|文章/.test(q)) { ctx.lastTopic = '作品集'; return runIntent('works', false); }
     if (/主题|配色|暗色|亮色|夜间模式/.test(q)) { ctx.lastTopic = '主题'; return runIntent('theme', false); }
-    if (/留言/.test(q)) { location.hash = '#/guestbook'; ctx.lastTopic = '留言板'; return '带你去留言板了，写两句？'; }
-    if (/照片|相册|图片/.test(q)) { location.hash = '#/photowall'; ctx.lastTopic = '照片墙'; return '照片墙在这边，图都能点开放大。'; }
+    if (/留言/.test(q)) { location.hash = '#/404'; ctx.lastTopic = '404'; return '留言板已下线，给你切到 404 页了。'; }
+    if (/照片|相册|图片/.test(q)) { location.hash = '#/404'; ctx.lastTopic = '404'; return '照片墙已下线，给你切到 404 页了。'; }
     if (/音乐页|播放器/.test(q)) { location.hash = '#/music'; ctx.lastTopic = '音乐'; return '音乐页在这儿，点唱片就能听。'; }
     if (/首页|回.?(家|首页)/.test(q)) { location.hash = '#/'; return '回首页了。'; }
     if (/时间|几点|日期/.test(q)) {

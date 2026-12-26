@@ -294,8 +294,8 @@
     if (/温度|多热|烫|散热|风扇/.test(q)) { ctx.lastTopic = '电脑温度'; return runIntent('temp', false); }
     if (/作品|项目|你做过|你的站|文章/.test(q)) { ctx.lastTopic = '作品集'; return runIntent('works', false); }
     if (/主题|配色|暗色|亮色|夜间模式/.test(q)) { ctx.lastTopic = '主题'; return runIntent('theme', false); }
-    if (/留言/.test(q)) { location.hash = '#/guestbook'; ctx.lastTopic = '留言板'; return '带你去留言板了，写两句？'; }
-    if (/照片|相册|图片/.test(q)) { location.hash = '#/photowall'; ctx.lastTopic = '照片墙'; return '照片墙在这边，图都能点开放大。'; }
+    if (/留言/.test(q)) { location.hash = '#/404'; ctx.lastTopic = '404'; return '留言板已下线，给你切到 404 页了。'; }
+    if (/照片|相册|图片/.test(q)) { location.hash = '#/404'; ctx.lastTopic = '404'; return '照片墙已下线，给你切到 404 页了。'; }
     if (/音乐页|播放器/.test(q)) { location.hash = '#/music'; ctx.lastTopic = '音乐'; return '音乐页在这儿，点唱片就能听。'; }
     if (/首页|回.?(家|首页)/.test(q)) { location.hash = '#/'; return '回首页了。'; }
     if (/时间|几点|日期/.test(q)) {

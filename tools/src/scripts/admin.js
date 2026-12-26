@@ -280,7 +280,7 @@
             '<div class="album-stage" style="height:150px;display:grid;place-items:center;color:#fff;font-size:34px;font-weight:900;opacity:.9">' + a.photos.length + '</div>' +
           '</div>' +
           '<div class="album-info"><div><h3>' + esc(a.name) + '</h3><p>' + esc(a.desc) + '</p></div>' +
-          '<a class="chip accent" href="#/album/' + esc(a.id) + '">查看</a></div>' +
+          '<a class="chip accent" href="#/404">查看</a></div>' +
         '</div>';
       }).join('') +
     '</div>' +

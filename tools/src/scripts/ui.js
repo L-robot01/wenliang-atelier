@@ -257,10 +257,10 @@
       return { type: '文章', title: p.title, desc: p.excerpt, href: '#/post/' + p.slug, key: (p.title + p.excerpt + (p.tags || []).join('')).toLowerCase() };
     });
     const moments = KR.Store.moments().map(function (m) {
-      return { type: '说说', title: m.text.replace(/\n/g, ' ').slice(0, 42), desc: m.date, href: '#/moments', key: m.text.toLowerCase() };
+      return { type: '说说', title: m.text.replace(/\n/g, ' ').slice(0, 42), desc: m.date, href: '#/404', key: m.text.toLowerCase() };
     });
     const photos = ALBUMS.map(function (a) {
-      return { type: '相册', title: a.name, desc: a.desc, href: '#/album/' + a.id, key: (a.name + a.desc).toLowerCase() };
+      return { type: '相册', title: a.name, desc: a.desc, href: '#/404', key: (a.name + a.desc).toLowerCase() };
     });
     return posts.concat(moments, photos);
   }
@@ -617,6 +617,7 @@
       const wasOnline = this.online;
       this.index = (i + TRACKS.length) % TRACKS.length;
       this.elapsed = 0;
+      this.startedAt = performance.now() / 1000;
       this.duration = TRACKS[this.index].dur;
       this.stopOnline();
       this.stopAudio();
@@ -626,7 +627,7 @@
           this.tryOnline(TRACKS[this.index]).then(function (ok) {
             if (ok && self.playing) {
               self.duration = isFinite(self.audio.duration) && self.audio.duration > 0 ? self.audio.duration : TRACKS[self.index].dur;
-              self.startedAt = performance.now() / 1000 - self.elapsed;
+              self.startedAt = performance.now() / 1000 - (isFinite(self.audio.currentTime) ? self.audio.currentTime : 0);
             } else if (self.playing) {
               self.online = false; self.ensure();
               if (self.ctx && self.ctx.state === 'suspended') self.ctx.resume();
